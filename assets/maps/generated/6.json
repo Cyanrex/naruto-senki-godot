@@ -1,0 +1,164 @@
+{
+ "source": "long_map_6.tmx",
+ "width": 192,
+ "height": 10,
+ "tilewidth": 32,
+ "tileheight": 32,
+ "layers": [
+  {
+   "name": "floor",
+   "count": 1920
+  },
+  {
+   "name": "tree",
+   "count": 1920
+  },
+  {
+   "name": "tower",
+   "count": 1920
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 1,
+   "tw": 32,
+   "th": 32,
+   "src": "tile1.png",
+   "iw": 1024,
+   "ih": 1024,
+   "columns": 32
+  }
+ ],
+ "objects": {
+  "object": [
+   {
+    "name": "SpawnPoint01",
+    "x": 352.0,
+    "y": 160.0,
+    "width": 32.0,
+    "height": 32.0
+   },
+   {
+    "name": "SpawnPoint02",
+    "x": 352.0,
+    "y": 256.0,
+    "width": 32.0,
+    "height": 32.0
+   },
+   {
+    "name": "SpawnPoint03",
+    "x": 304.0,
+    "y": 208.0,
+    "width": 32.0,
+    "height": 32.0
+   },
+   {
+    "name": "SpawnPoint04",
+    "x": 5792.0,
+    "y": 160.0,
+    "width": 32.0,
+    "height": 32.0
+   },
+   {
+    "name": "SpawnPoint05",
+    "x": 5792.0,
+    "y": 256.0,
+    "width": 32.0,
+    "height": 32.0
+   },
+   {
+    "name": "SpawnPoint06",
+    "x": 5840.0,
+    "y": 208.0,
+    "width": 32.0,
+    "height": 32.0
+   }
+  ],
+  "meta": [
+   {
+    "name": "KonohaCenter",
+    "x": 160.0,
+    "y": 160.0,
+    "width": 96.0,
+    "height": 128.0
+   },
+   {
+    "name": "KonohaTower1",
+    "x": 688.0,
+    "y": 160.0,
+    "width": 96.0,
+    "height": 128.0
+   },
+   {
+    "name": "KonohaTower2",
+    "x": 1216.0,
+    "y": 160.0,
+    "width": 96.0,
+    "height": 128.0
+   },
+   {
+    "name": "KonohaTower3",
+    "x": 1744.0,
+    "y": 160.0,
+    "width": 96.0,
+    "height": 128.0
+   },
+   {
+    "name": "KonohaTower4",
+    "x": 2272.0,
+    "y": 160.0,
+    "width": 96.0,
+    "height": 128.0
+   },
+   {
+    "name": "KonohaTower5",
+    "x": 2800.0,
+    "y": 160.0,
+    "width": 96.0,
+    "height": 128.0
+   },
+   {
+    "name": "AkatsukiCenter",
+    "x": 5888.0,
+    "y": 160.0,
+    "width": 96.0,
+    "height": 128.0
+   },
+   {
+    "name": "AkatsukiTower1",
+    "x": 5360.0,
+    "y": 160.0,
+    "width": 96.0,
+    "height": 128.0
+   },
+   {
+    "name": "AkatsukiTower2",
+    "x": 4832.0,
+    "y": 160.0,
+    "width": 96.0,
+    "height": 128.0
+   },
+   {
+    "name": "AkatsukiTower3",
+    "x": 4304.0,
+    "y": 160.0,
+    "width": 96.0,
+    "height": 128.0
+   },
+   {
+    "name": "AkatsukiTower4",
+    "x": 3776.0,
+    "y": 160.0,
+    "width": 96.0,
+    "height": 128.0
+   },
+   {
+    "name": "AkatsukiTower5",
+    "x": 3248.0,
+    "y": 160.0,
+    "width": 96.0,
+    "height": 128.0
+   }
+  ]
+ }
+}

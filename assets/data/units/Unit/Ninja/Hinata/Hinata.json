@@ -1,0 +1,1186 @@
+{
+ "id": "Hinata",
+ "source": "Unit/Ninja/Hinata/Hinata.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "Hinata",
+    "attackValue": "5500",
+    "attackRangeX": "63",
+    "attackRangeY": "70",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Hinata_Idle_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Idle_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Idle_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Idle_04"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Hinata_Walk_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Walk_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Walk_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Walk_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Walk_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Walk_06"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "32"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Hurt_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Hurt_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Hinata/hinata_hurt.ogg"
+    }
+   ]
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Hinata_AirHurt_01"
+    }
+   ]
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Hinata_KnockDown_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_KnockDown_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_KnockDown_03"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "60"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_KnockDown_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_KnockDown_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_KnockDown_06"
+    }
+   ]
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Hinata_Float_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Float_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Float_03"
+    }
+   ]
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Hinata_KnockDown_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_KnockDown_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_KnockDown_03"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Hinata/hinata_dead.ogg"
+    }
+   ]
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "nAttack",
+    "attackValue": "60",
+    "attackRangeX": "16",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Hinata_NAttack_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_NAttack_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_NAttack_03"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_NAttack_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_NAttack_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_NAttack_06"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_NAttack_07"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_NAttack_08"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_NAttack_09"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_NAttack_10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_NAttack_11"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_NAttack_12"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Hinata/hinata_combo.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "16"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_NAttack_13"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo3.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "l_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_NAttack_14"
+    }
+   ]
+  },
+  {
+   "name": "skill01",
+   "data": {
+    "attackType": "hsBuff",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "10",
+    "cd": "15",
+    "combatPoint": "0"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Hinata/hinata_skill01.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill01_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill01_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill01_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill01_004"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/baiyan.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill01_005"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill01_006"
+    },
+    {
+     "kind": "event",
+     "type": "setBuff",
+     "value": "200"
+    }
+   ]
+  },
+  {
+   "name": "skill02",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "560",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "15",
+    "combatPoint": "1120"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill02_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Hinata/hinata_skill02_1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill02_03"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "16"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill02_04"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill02_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill02_06"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill02_07"
+    },
+    {
+     "kind": "event",
+     "type": "setChargeB",
+     "value": "128"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill02_08"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Hinata/hinata_skill02_2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "f_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill02_09"
+    }
+   ]
+  },
+  {
+   "name": "skill03",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "160",
+    "attackRangeX": "16",
+    "attackRangeY": "48",
+    "cd": "25",
+    "combatPoint": "3240"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Hinata/hinata_skill03.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill03_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill03_03"
+    },
+    {
+     "kind": "event",
+     "type": "setSkillEffect",
+     "value": "Bagua"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "40"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill03_04"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "16"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "s_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_c.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill03_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill03_06"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_c.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill03_07"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "8"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill03_08"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "s_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_c.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill03_09"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill03_10"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "8"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_c.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill03_11"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill03_12"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "s_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_c.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill03_04"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "8"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill03_05"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_c.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill03_06"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill03_07"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "8"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "s_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_c.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill03_08"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill03_09"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_c.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill03_10"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "8"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill03_11"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "s_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_c.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill03_13"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill03_14"
+    }
+   ]
+  },
+  {
+   "name": "skill04",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "660",
+    "attackRangeX": "64",
+    "attackRangeY": "48",
+    "cd": "1",
+    "combatPoint": "3300"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill04_01"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "f_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setJump",
+     "value": "true"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill04_02"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill04_03"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Hinata/hinata_skill04.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setInvincible"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill04_04"
+    },
+    {
+     "kind": "event",
+     "type": "stopJump",
+     "value": "60"
+    },
+    {
+     "kind": "event",
+     "type": "setMon",
+     "value": "Tenmu"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill04_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill04_06"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "reInvincible"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill04_07"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill04_08"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill04_09"
+    }
+   ]
+  },
+  {
+   "name": "skill05",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "760",
+    "attackRangeX": "16",
+    "attackRangeY": "48",
+    "cd": "1",
+    "combatPoint": "9120"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill10_01"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setInvincible"
+    },
+    {
+     "kind": "event",
+     "type": "setOugis",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill10_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSkillEffect",
+     "value": "Bagua"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_001"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Hinata/hinata_skill5_2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_002"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setChargeB",
+     "value": "128"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "f_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_o2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_004"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_005"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_006"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_007"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_008"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_009"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_010"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_011"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_012"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Hinata/hinata_skill5_3.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setChargeB",
+     "value": "32"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_013"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/damage_o.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_014"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_012"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Hinata/hinata_skill5_3.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setChargeB",
+     "value": "32"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_013"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_014"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/damage_o.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_015"
+    },
+    {
+     "kind": "event",
+     "type": "setChargeB",
+     "value": "32"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_016"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_017"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Hinata/hinata_skill5_4.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_018"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "f_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/damage_o2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_019"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_021"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Hinata/hinata_skill5_1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_022"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setChargeB",
+     "value": "48"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_023"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_024"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_025"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_026"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_027"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_022"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setChargeB",
+     "value": "48"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_023"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_024"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_025"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_026"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_027"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_028"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_029"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_030"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Hinata/hinata_skill5_6.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_031"
+    },
+    {
+     "kind": "frame",
+     "frame": "Hinata_Skill05_032"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "reInvincible"
+    }
+   ]
+  }
+ ]
+}

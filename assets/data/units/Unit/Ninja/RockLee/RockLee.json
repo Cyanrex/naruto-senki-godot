@@ -1,0 +1,1015 @@
+{
+ "id": "RockLee",
+ "source": "Unit/Ninja/RockLee/RockLee.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "Lee",
+    "attackValue": "5500",
+    "attackRangeX": "63",
+    "attackRangeY": "72",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "RockLee_Idle_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Idle_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Idle_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Idle_04"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "RockLee_Walk_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Walk_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Walk_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Walk_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Walk_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Walk_06"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "32"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Hurt_01"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Lee/Lee_hurt.ogg"
+    }
+   ]
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Lee_AirHurt_01"
+    }
+   ]
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "RockLee_KnockDown_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_KnockDown_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_KnockDown_03"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "60"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_KnockDown_04"
+    }
+   ]
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Lee_Float_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Float_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Float_03"
+    }
+   ]
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "RockLee_KnockDown_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_KnockDown_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_KnockDown_03"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Lee/Lee_dead.ogg"
+    }
+   ]
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "nAttack",
+    "attackValue": "60",
+    "attackRangeX": "16",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "RockLee_NAttack_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_NAttack_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_NAttack_03"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_NAttack_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_NAttack_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_NAttack_06"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "8"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_NAttack_07"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_NAttack_08"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_NAttack_09"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "16"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_NAttack_10"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Lee/Lee_skill11.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "l_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    }
+   ]
+  },
+  {
+   "name": "skill01",
+   "data": {
+    "attackType": "cBuff",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "15",
+    "combatPoint": "0"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Lee/Lee_skill1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill03_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Skill03_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Skill03_003"
+    },
+    {
+     "kind": "event",
+     "type": "setBuff",
+     "value": "17"
+    }
+   ]
+  },
+  {
+   "name": "skill02",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "860",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "15",
+    "combatPoint": "1720"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Lee/Lee_skill2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Skill01_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Skill01_002"
+    },
+    {
+     "kind": "event",
+     "type": "setChargeB",
+     "value": "96"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Skill01_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Skill01_004"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_l.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Skill01_005"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Skill01_002"
+    },
+    {
+     "kind": "event",
+     "type": "setChargeB",
+     "value": "96"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Skill01_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Skill01_004"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_l.ogg"
+    }
+   ]
+  },
+  {
+   "name": "skill03",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "360",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "25",
+    "combatPoint": "2520"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill02_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill02_002"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Lee/Lee_skill3_2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill02_003"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Lee/Lee_skill3_3.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill02_004"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill02_005"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill02_006"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Lee/Lee_skill3_3.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill02_007"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill02_008"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill02_009"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Lee/Lee_skill3_3.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill02_010"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "f_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill02_011"
+    },
+    {
+     "kind": "event",
+     "type": "setJump",
+     "value": "true"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill02_012"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Lee/Lee_skill3_1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill02_013"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill02_014"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill02_015"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill02_016"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "20"
+    }
+   ]
+  },
+  {
+   "name": "skill04",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "1560",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "1",
+    "combatPoint": "3220"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Skill04_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill04_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Lee/Lee_skill4_1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Skill04_001"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setInvincible"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ct_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill04_002"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Skill04_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Skill04_004"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Skill04_005"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill04_006"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill04_007"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill04_008"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Lee/Lee_skill4_2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill04_009"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill04_010"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill04_011"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill04_012"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/break_sound3.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "f_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill04_013"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Skill04_014"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "reInvincible"
+    }
+   ]
+  },
+  {
+   "name": "skill05",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "860",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "1",
+    "combatPoint": "8880"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill06_001"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setInvincible"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_k.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill06_002"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Lee/Lee_skill5_1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill06_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill06_004"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Lee/Lee_skill5_2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "findTarget"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setTransport"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "f_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill05_001"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Lee/Lee_skill10.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill05_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill05_003"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill05_004"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill05_005"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill05_006"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill05_007"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill05_008"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill05_009"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill05_010"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill05_011"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill05_012"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill05_013"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill05_014"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill05_015"
+    },
+    {
+     "kind": "event",
+     "type": "setOugis",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill05_016"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill05_017"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill05_018"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/break_sound3.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setMon",
+     "value": "LeeBom"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill05_019"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "30"
+    },
+    {
+     "kind": "frame",
+     "frame": "Lee_Skill05_020"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "reInvincible"
+    }
+   ]
+  },
+  {
+   "name": "skill06",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill07",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill08",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill09",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill10",
+   "data": {
+    "attackType": "Walk",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "RockLee_Walk_01"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Walk_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Walk_03"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Walk_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Walk_05"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "RockLee_Walk_06"
+    }
+   ]
+  },
+  {
+   "name": "skill11",
+   "data": {
+    "attackType": "Walk",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "15"
+   },
+   "steps": []
+  },
+  {
+   "name": "skill12",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "500",
+    "attackRangeX": "32",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": []
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "source": "2.tmx",
+ "width": 96,
+ "height": 10,
+ "tilewidth": 32,
+ "tileheight": 32,
+ "layers": [
+  {
+   "name": "floor",
+   "count": 960
+  },
+  {
+   "name": "tree",
+   "count": 960
+  },
+  {
+   "name": "tower",
+   "count": 960
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 1,
+   "tw": 32,
+   "th": 32,
+   "src": "tile2.png",
+   "iw": 512,
+   "ih": 1024,
+   "columns": 16
+  }
+ ],
+ "objects": {
+  "object": [
+   {
+    "name": "SpawnPoint01",
+    "x": 352.0,
+    "y": 160.0,
+    "width": 32.0,
+    "height": 32.0
+   },
+   {
+    "name": "SpawnPoint02",
+    "x": 352.0,
+    "y": 256.0,
+    "width": 32.0,
+    "height": 32.0
+   },
+   {
+    "name": "SpawnPoint03",
+    "x": 304.0,
+    "y": 208.0,
+    "width": 32.0,
+    "height": 32.0
+   },
+   {
+    "name": "SpawnPoint04",
+    "x": 2688.0,
+    "y": 160.0,
+    "width": 32.0,
+    "height": 32.0
+   },
+   {
+    "name": "SpawnPoint05",
+    "x": 2736.0,
+    "y": 208.0,
+    "width": 32.0,
+    "height": 32.0
+   },
+   {
+    "name": "SpawnPoint06",
+    "x": 2688.0,
+    "y": 256.0,
+    "width": 32.0,
+    "height": 32.0
+   }
+  ],
+  "meta": [
+   {
+    "name": "KonohaTower2",
+    "x": 1056.0,
+    "y": 160.0,
+    "width": 96.0,
+    "height": 128.0
+   },
+   {
+    "name": "KonohaTower1",
+    "x": 544.0,
+    "y": 160.0,
+    "width": 96.0,
+    "height": 128.0
+   },
+   {
+    "name": "KonohaCenter",
+    "x": 160.0,
+    "y": 160.0,
+    "width": 96.0,
+    "height": 128.0
+   },
+   {
+    "name": "AkatsukiTower2",
+    "x": 1920.0,
+    "y": 160.0,
+    "width": 96.0,
+    "height": 128.0
+   },
+   {
+    "name": "AkatsukiTower1",
+    "x": 2432.0,
+    "y": 160.0,
+    "width": 96.0,
+    "height": 128.0
+   },
+   {
+    "name": "AkatsukiCenter",
+    "x": 2816.0,
+    "y": 160.0,
+    "width": 96.0,
+    "height": 128.0
+   }
+  ]
+ }
+}

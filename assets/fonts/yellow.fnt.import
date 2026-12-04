@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://ypqp3dwcu55i"
+path="res://.godot/imported/yellow.fnt-d1be028c60195f0bcbc6e5d51c0767eb.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/yellow.fnt"
+dest_files=["res://.godot/imported/yellow.fnt-d1be028c60195f0bcbc6e5d51c0767eb.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

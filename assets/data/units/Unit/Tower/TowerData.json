@@ -1,0 +1,51 @@
+{
+ "id": "TowerData",
+ "source": "Unit/Tower/TowerData.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "tower"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "tower"
+    }
+   ]
+  }
+ ]
+}

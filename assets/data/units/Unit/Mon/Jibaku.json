@@ -1,0 +1,247 @@
+{
+ "id": "Jibaku",
+ "source": "Unit/Mon/Jibaku.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "Jibaku",
+    "attackValue": "0",
+    "attackRangeX": "51",
+    "attackRangeY": "11",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Jibaku_Move_01"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Jibaku_Move_01"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Jibaku_Move_01"
+    }
+   ]
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "300",
+    "attackRangeX": "192",
+    "attackRangeY": "64",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Jibaku_Move_01"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ab_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ab_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jibaku_Move_02"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ab_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ab_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jibaku_Move_03"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ab_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ab_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jibaku_Move_04"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ab_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ab_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jibaku_Move_05"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ab_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ab_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jibaku_Move_06"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/bom.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jibaku_Move_07"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jibaku_Move_08"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jibaku_Move_09"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jibaku_Move_10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jibaku_Move_11"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jibaku_Move_12"
+    },
+    {
+     "kind": "event",
+     "type": "setDetonation",
+     "value": "0"
+    }
+   ]
+  }
+ ]
+}

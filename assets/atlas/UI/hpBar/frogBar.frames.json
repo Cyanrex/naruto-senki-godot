@@ -1,0 +1,1 @@
+{"source": "UI/hpBar/frogBar.plist", "texture": "frogBar.pvr.ccz", "atlas": [128, 16], "frames": {"frog_bar_buttom.png": [2, 2, 22, 7], "frog_bar.png": [26, 2, 20, 5], "frog_bar_r.png": [48, 2, 20, 5]}}

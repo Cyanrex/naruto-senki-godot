@@ -1,0 +1,764 @@
+{
+ "id": "Nagato",
+ "source": "Unit/Ninja/Nagato/Nagato.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "Nagato",
+    "attackValue": "6000",
+    "attackRangeX": "24",
+    "attackRangeY": "81",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Nagato_Idle_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Idle_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Idle_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Idle_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Idle_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Idle_06"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Idle_07"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Idle_08"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Nagato_Walk_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Walk_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Walk_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Walk_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Walk_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Walk_06"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "32"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Hurt_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Hurt_02"
+    }
+   ]
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Nagato_AirHurt_01"
+    }
+   ]
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Nagato_KnockDown_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_KnockDown_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "60"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_KnockDown_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_KnockDown_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_KnockDown_05"
+    }
+   ]
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Nagato_Float_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Float_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Float_03"
+    }
+   ]
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Nagato_KnockDown_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_KnockDown_02"
+    }
+   ]
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "nAttack",
+    "attackValue": "100",
+    "attackRangeX": "0",
+    "attackRangeY": "16",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Nagato_NAttack_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_NAttack_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_NAttack_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_NAttack_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_NAttack_05"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_NAttack_06"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_NAttack_07"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_NAttack_08"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_NAttack_09"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "8"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_NAttack_10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_NAttack_11"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_NAttack_12"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_NAttack_13"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_NAttack_14"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_NAttack_15"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_NAttack_16"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_NAttack_17"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Nagato/Nagato_combo.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "16"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_NAttack_18"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_NAttack_19"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "l_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo3.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_NAttack_20"
+    }
+   ]
+  },
+  {
+   "name": "skill01",
+   "data": {
+    "attackType": "sBuff",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "15",
+    "cd": "25"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Nagato/Nagato_skill1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill01_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill01_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill01_03"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill01_04"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill01_05"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill01_02"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setRevive"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "20"
+    }
+   ]
+  },
+  {
+   "name": "skill02",
+   "data": {
+    "attackType": "abAttack",
+    "attackValue": "1000",
+    "attackRangeX": "192",
+    "attackRangeY": "64",
+    "cd": "15"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill02_01"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Nagato/Nagato_skill2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill02_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill02_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill02_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill02_05"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ab_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill02_06"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill02_07"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill02_08"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill02_09"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill02_10"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "f_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Nagato/Nagato_skill2_1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill02_11"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill02_12"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "20"
+    }
+   ]
+  },
+  {
+   "name": "skill03",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "660",
+    "attackRangeX": "160",
+    "attackRangeY": "64",
+    "cd": "25"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Nagato/Nagato_skill3.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill03_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill03_02"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill03_03"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill03_04"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill03_05"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill03_05"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    }
+   ]
+  },
+  {
+   "name": "skill04",
+   "data": {
+    "attackType": "oAttack",
+    "attackValue": "250",
+    "attackRangeX": "48",
+    "attackRangeY": "48",
+    "cd": "1"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill04_01"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "8"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill04_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Nagato/Nagato_skill4.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill04_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill04_04"
+    },
+    {
+     "kind": "event",
+     "type": "setMon",
+     "value": "JibakuEX"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill04_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill04_06"
+    }
+   ]
+  },
+  {
+   "name": "skill05",
+   "data": {
+    "attackType": "oAttack",
+    "attackValue": "250",
+    "attackRangeX": "48",
+    "attackRangeY": "48",
+    "cd": "1"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill05_01"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setInvincible"
+    },
+    {
+     "kind": "event",
+     "type": "setOugis",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill05_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill05_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill05_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill05_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill05_06"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill05_07"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill05_09"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Nagato/Nagato_skill5.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill05_10"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Nagato_Skill05_11"
+    },
+    {
+     "kind": "event",
+     "type": "setSkillEffect",
+     "value": "Kujiyose"
+    },
+    {
+     "kind": "event",
+     "type": "setClone",
+     "value": "0"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "20"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "reInvincible"
+    }
+   ]
+  },
+  {
+   "name": "skill06",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill07",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill08",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill09",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill10",
+   "data": {},
+   "steps": []
+  }
+ ]
+}

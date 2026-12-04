@@ -1,0 +1,168 @@
+{
+ "id": "FutonSRK2",
+ "source": "Unit/Mon/FutonSRK2.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "FutonSRK",
+    "attackValue": "320",
+    "attackRangeX": "57",
+    "attackRangeY": "48",
+    "cd": "960"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "FutonSRK2_Move_03"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "FutonSRK2_Move_03"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "FutonSRK2_Dead_01"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/futon_effect.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ab_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "FutonSRK2_Dead_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "FutonSRK2_Dead_03"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "FutonSRK2_Dead_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "FutonSRK2_Dead_05"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "FutonSRK2_Dead_06"
+    },
+    {
+     "kind": "frame",
+     "frame": "FutonSRK2_Dead_07"
+    }
+   ]
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "860",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "FutonSRK2_Move_01"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "FutonSRK2_Move_02"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "FutonSRK2_Move_03"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "FutonSRK2_Move_01"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "FutonSRK2_Move_02"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDetonation",
+     "value": "0"
+    }
+   ]
+  }
+ ]
+}

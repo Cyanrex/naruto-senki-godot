@@ -1,0 +1,455 @@
+{
+ "id": "NarakaPath",
+ "source": "Unit/Ninja/NarakaPath/NarakaPath.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "NarakaPath",
+    "attackValue": "20000",
+    "attackRangeX": "24",
+    "attackRangeY": "83",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_Idle_01"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_Walk_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_Walk_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_Walk_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_Walk_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_Walk_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_Walk_06"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_Hurt_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_Hurt_02"
+    }
+   ]
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_AirHurt_01"
+    }
+   ]
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_KnockDown_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_KnockDown_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "60"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_KnockDown_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_KnockDown_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_KnockDown_05"
+    }
+   ]
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_Float_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_Float_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_Float_03"
+    }
+   ]
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_KnockDown_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_KnockDown_02"
+    }
+   ]
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "nAttack",
+    "attackValue": "260",
+    "attackRangeX": "0",
+    "attackRangeY": "16",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_NAttack_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_NAttack_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_NAttack_03"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_NAttack_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_NAttack_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_NAttack_06"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_NAttack_07"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "8"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_NAttack_08"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_NAttack_09"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_NAttack_10"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_NAttack_11"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_NAttack_12"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Pain/NarakaPath_combo.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "16"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_NAttack_13"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "l_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo3.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_NAttack_14"
+    }
+   ]
+  },
+  {
+   "name": "skill01",
+   "data": {
+    "attackType": "sBuff",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "15",
+    "cd": "1"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Pain/NarakaPath_skill1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_Skill01_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_Skill01_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSkillEffect",
+     "value": "Kujiyose"
+    },
+    {
+     "kind": "event",
+     "type": "setClone",
+     "value": "0"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "50"
+    }
+   ]
+  },
+  {
+   "name": "skill02",
+   "data": {
+    "attackType": "abAttack",
+    "attackValue": "900",
+    "attackRangeX": "192",
+    "attackRangeY": "64",
+    "cd": "1"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Pain/NarakaPath_skill2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_Skill01_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_Skill01_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSkillEffect",
+     "value": "Kujiyose"
+    },
+    {
+     "kind": "event",
+     "type": "setClone",
+     "value": "-1"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "50"
+    }
+   ]
+  },
+  {
+   "name": "skill03",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "320",
+    "attackRangeX": "160",
+    "attackRangeY": "64",
+    "cd": "25"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_Skill01_01"
+    }
+   ]
+  },
+  {
+   "name": "skill04",
+   "data": {
+    "attackType": "oAttack",
+    "attackValue": "250",
+    "attackRangeX": "48",
+    "attackRangeY": "48",
+    "cd": "1"
+   },
+   "steps": []
+  },
+  {
+   "name": "skill05",
+   "data": {
+    "attackType": "oAttack",
+    "attackValue": "250",
+    "attackRangeX": "48",
+    "attackRangeY": "48",
+    "cd": "1"
+   },
+   "steps": []
+  },
+  {
+   "name": "skill06",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill07",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill08",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill09",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill10",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "260",
+    "attackRangeX": "32",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_Hurt_01"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "NarakaPath_Hurt_02"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    }
+   ]
+  }
+ ]
+}

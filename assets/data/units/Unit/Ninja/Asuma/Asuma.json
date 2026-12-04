@@ -1,0 +1,992 @@
+{
+ "id": "Asuma",
+ "source": "Unit/Ninja/Asuma/Asuma.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "Asuma",
+    "attackValue": "5000",
+    "attackRangeX": "63",
+    "attackRangeY": "80",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Asuma_Idle_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Idle_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Idle_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Idle_004"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Asuma_Walk_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Walk_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Walk_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Walk_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Walk_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Walk_06"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "32"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Hurt_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Hurt_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Asuma/asuma_hurt.ogg"
+    }
+   ]
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Asuma_AirHurt_01"
+    }
+   ]
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Asuma_KnockDown_001"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_KnockDown_002"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "60"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_KnockDown_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_KnockDown_004"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_KnockDown_005"
+    }
+   ]
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Asuma_Float_001"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Float_002"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Float_003"
+    }
+   ]
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Asuma_KnockDown_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_KnockDown_002"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Asuma/asuma_dead.ogg"
+    }
+   ]
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "nAttack",
+    "attackValue": "60",
+    "attackRangeX": "16",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Asuma_NAttack_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_NAttack_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_NAttack_003"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_NAttack_004"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "8"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_NAttack_005"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_NAttack_006"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "16"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_NAttack_007"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Asuma/asuma_combo.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_NAttack_008"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/kong.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "l_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_NAttack_009"
+    }
+   ]
+  },
+  {
+   "name": "skill01",
+   "data": {
+    "attackType": "cAttack",
+    "attackValue": "360",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "10",
+    "combatPoint": "1440"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill01_001"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Asuma/asuma_skill1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_c.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill01_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill01_003"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_c.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill01_004"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill01_005"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_c.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill01_006"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill01_007"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_c.ogg"
+    }
+   ]
+  },
+  {
+   "name": "skill02",
+   "data": {
+    "attackType": "cAttack",
+    "attackValue": "460",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "15",
+    "combatPoint": "1840"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Asuma/asuma_skill2_1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill02_001"
+    },
+    {
+     "kind": "event",
+     "type": "setCharge",
+     "value": "96"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill02_002"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/blade_damage.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill02_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill02_004"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill02_005"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill02_006"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Asuma/asuma_skill2_2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/blade_damage.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill02_007"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill02_008"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    }
+   ]
+  },
+  {
+   "name": "skill03",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "1960",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "25",
+    "combatPoint": "2060"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill03_001"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Asuma/asuma_skill3.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill03_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill03_003"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Asuma/asuma_skill3_1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill03_004"
+    },
+    {
+     "kind": "event",
+     "type": "setChargeB",
+     "value": "280"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill03_005"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill03_006"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "o2_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/blade_damage.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill03_007"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill03_008"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill03_009"
+    }
+   ]
+  },
+  {
+   "name": "skill04",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "560",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "1",
+    "combatPoint": "3360"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill04_001"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Asuma/asuma_skill4.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill04_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill04_000"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "findTarget"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setTransport"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill04_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill04_004"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Asuma/asuma_skill4_1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/blade_damage2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill04_000"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "findTarget"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setTransport"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill04_005"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill04_006"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Asuma/asuma_skill4_2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/blade_damage2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill04_000"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "findTarget"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setTransport"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill04_007"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill04_008"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Asuma/asuma_skill4_3.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/blade_damage2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill04_000"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "findTarget"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setTransport"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill04_005"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill04_006"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Asuma/asuma_skill4_1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/blade_damage2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill04_000"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "findTarget"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setTransport"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill04_007"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill04_008"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Asuma/asuma_skill4_5.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/blade_damage2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill04_000"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "findTarget"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setTransport"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill04_009"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill04_010"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Asuma/asuma_skill4_6.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "f_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/blade_damage.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill04_011"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill04_012"
+    }
+   ]
+  },
+  {
+   "name": "skill05",
+   "data": {
+    "attackType": "cAttack",
+    "attackValue": "1060",
+    "attackRangeX": "0",
+    "attackRangeY": "64",
+    "cd": "1",
+    "combatPoint": "0"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Asuma/asuma_skill5.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill05_001"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setInvincible"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill05_002"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_l.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill05_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill05_004"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_l.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill05_005"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill05_006"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_l.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill05_007"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill05_008"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill05_009"
+    },
+    {
+     "kind": "event",
+     "type": "setOugis",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill05_009"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill05_010"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ob_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/bom.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill05_011"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill05_012"
+    },
+    {
+     "kind": "frame",
+     "frame": "Asuma_Skill05_013"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "reInvincible"
+    }
+   ]
+  },
+  {
+   "name": "skill06",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill07",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill08",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill09",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill10",
+   "data": {
+    "attackType": "Idle",
+    "attackValue": "660",
+    "attackRangeX": "16",
+    "attackRangeY": "32",
+    "cd": "10"
+   },
+   "steps": []
+  },
+  {
+   "name": "skill11",
+   "data": {
+    "attackType": "Walk",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "15"
+   },
+   "steps": []
+  },
+  {
+   "name": "skill12",
+   "data": {
+    "attackType": "nAttack",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "0"
+   },
+   "steps": []
+  }
+ ]
+}

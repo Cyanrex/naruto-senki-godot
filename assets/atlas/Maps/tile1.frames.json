@@ -1,0 +1,1 @@
+{"source": "Maps/tile1.plist", "texture": "tile1.png", "atlas": [4096, 512], "frames": {"tree": [2, 2, 416, 288], "floor": [420, 2, 576, 256], "floor2": [998, 2, 576, 256], "mapbg": [1576, 2, 640, 192], "zhu": [2218, 2, 96, 129]}}

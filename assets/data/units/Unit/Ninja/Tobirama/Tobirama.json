@@ -1,0 +1,991 @@
+{
+ "id": "Tobirama",
+ "source": "Unit/Ninja/Tobirama/Tobirama.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "Tobirama",
+    "attackValue": "5000",
+    "attackRangeX": "55",
+    "attackRangeY": "86",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Idle_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Idle_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Idle_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Idle_04"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Walk_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Walk_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Walk_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Walk_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Walk_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Walk_06"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "32"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Hurt_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Hurt_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Tobirama/Tobirama_hurt.ogg"
+    }
+   ]
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Tobirama_AirHurt_01"
+    }
+   ]
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Tobirama_KnockDown_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_KnockDown_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "60"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_KnockDown_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_KnockDown_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_KnockDown_05"
+    }
+   ]
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Float_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Float_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Float_03"
+    }
+   ]
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Tobirama_KnockDown_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_KnockDown_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Tobirama/Tobirama_dead.ogg"
+    }
+   ]
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "nAttack",
+    "attackValue": "60",
+    "attackRangeX": "16",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Tobirama_NAttack_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_NAttack_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_NAttack_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_NAttack_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_NAttack_05"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_NAttack_06"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_NAttack_07"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_NAttack_08"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "8"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_NAttack_09"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_NAttack_10"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "8"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_NAttack_11"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_NAttack_12"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_NAttack_13"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_NAttack_14"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_NAttack_15"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "16"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_NAttack_16"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_NAttack_17"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Tobirama/Tobirama_combo.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "l_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_NAttack_18"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_NAttack_19"
+    }
+   ]
+  },
+  {
+   "name": "skill01",
+   "data": {
+    "attackType": "Summon",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "10",
+    "combatPoint": "960"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Tobirama/Tobirama_skill1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_03"
+    },
+    {
+     "kind": "event",
+     "type": "setMon",
+     "value": "FakeTobirama"
+    }
+   ]
+  },
+  {
+   "name": "skill02",
+   "data": {
+    "attackType": "cAttack",
+    "attackValue": "560",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "15",
+    "combatPoint": "1680"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Tobirama/Tobirama_skill2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill02_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill02_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill02_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill02_06"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill02_07"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill02_08"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill02_09"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "o_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill02_10"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "o_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill02_11"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "o_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill02_12"
+    }
+   ]
+  },
+  {
+   "name": "skill03",
+   "data": {
+    "attackType": "Summon",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "25",
+    "combatPoint": "2580"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Tobirama/Tobirama_skill3.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill03_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill03_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill03_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill03_06"
+    },
+    {
+     "kind": "event",
+     "type": "setMon",
+     "value": "SuiRyuDan"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "70"
+    }
+   ]
+  },
+  {
+   "name": "skill04",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "460",
+    "attackRangeX": "16",
+    "attackRangeY": "32",
+    "cd": "1",
+    "combatPoint": "3360"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill04_01"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Tobirama/Tobirama_skill4.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill04_02"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "64"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill04_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill04_04"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_o.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill04_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill04_06"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill04_07"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "bf_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_o2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill04_08"
+    },
+    {
+     "kind": "event",
+     "type": "setJump",
+     "value": "true"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill04_09"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill04_10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill04_11"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill04_12"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill04_13"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Tobirama/Tobirama_skill4_1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/water_effect.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill04_14"
+    },
+    {
+     "kind": "event",
+     "type": "setMon",
+     "value": "Suiji"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    }
+   ]
+  },
+  {
+   "name": "skill05",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "1260",
+    "attackRangeX": "32",
+    "attackRangeY": "48",
+    "cd": "1",
+    "combatPoint": "9080"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_01"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setInvincible"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_02"
+    },
+    {
+     "kind": "event",
+     "type": "setOugis",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_03"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "findTarget"
+    },
+    {
+     "kind": "event",
+     "type": "setSkillEffect",
+     "value": "Hiraishin2"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/hiraishin_effect.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setTransport"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_06"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_07"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "16"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Tobirama/Tobirama_skill5_1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "o_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_o.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_08"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_09"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "findTarget"
+    },
+    {
+     "kind": "event",
+     "type": "setSkillEffect",
+     "value": "Hiraishin2"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/hiraishin_effect.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setTransport"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_11"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_12"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_13"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "16"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Tobirama/Tobirama_skill5_2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "o_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_o.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_14"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_15"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "findTarget"
+    },
+    {
+     "kind": "event",
+     "type": "setSkillEffect",
+     "value": "Hiraishin2"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/hiraishin_effect.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setTransport"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_16"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_17"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_18"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_19"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Tobirama/Tobirama_skill5_3.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "f_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_o2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setJump",
+     "value": "true"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_19_1"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_20"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_21"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_22"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "50"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "findTarget"
+    },
+    {
+     "kind": "event",
+     "type": "setSkillEffect",
+     "value": "Hiraishin2"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/HokageMinato/HokageMinato_skill1_1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setTransport"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_23"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_24"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_25"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_26"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_27"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_28"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_29"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Tobirama/Tobirama_skill5_4.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_30"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tobirama_Skill05_31"
+    },
+    {
+     "kind": "event",
+     "type": "setMon",
+     "value": "Suijin"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "80"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "reInvincible"
+    }
+   ]
+  },
+  {
+   "name": "skill06",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill07",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill08",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill09",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill10",
+   "data": {},
+   "steps": []
+  }
+ ]
+}

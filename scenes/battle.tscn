@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://bh7vh65lc7g1j"]
+
+[ext_resource type="Script" uid="uid://cr844ai1gct73" path="res://scripts/battle/battle.gd" id="1_4k1nj"]
+[ext_resource type="Texture2D" uid="uid://b025l8wrnkkid" path="res://assets/maps/generated/1_floor.png" id="2_f4pi3"]
+[ext_resource type="Texture2D" uid="uid://behg1da80sayh" path="res://assets/maps/generated/1_tree.png" id="3_yahae"]
+[ext_resource type="Texture2D" uid="uid://x6pfeygkfmuo" path="res://assets/maps/generated/1_tower.png" id="4_v7i3o"]
+[ext_resource type="Script" uid="uid://db6hf1847obco" path="res://scripts/battle/battle_character.gd" id="5_66ngm"]
+[ext_resource type="Resource" uid="uid://c3bye2kr0kp5s" path="res://assets/data/units/Unit/Ninja/Kakashi/Kakashi.tres" id="6_03edq"]
+[ext_resource type="SpriteFrames" uid="uid://30e51e8yd831" path="res://assets/sprites/Unit/Ninja/Kakashi/Kakashi.tres" id="7_22uqi"]
+[ext_resource type="Script" uid="uid://dkc4wmk5qnmtu" path="res://scripts/battle/hud.gd" id="8_hud"]
+
+[node name="Battle" type="Node2D" unique_id=1893833579]
+y_sort_enabled = true
+script = ExtResource("1_4k1nj")
+
+[node name="MapFloor" type="Sprite2D" parent="." unique_id=1396140485]
+z_index = -100
+position = Vector2(1536, 160)
+texture = ExtResource("2_f4pi3")
+
+[node name="MapTree" type="Sprite2D" parent="." unique_id=752275634]
+z_index = -50
+position = Vector2(1536, 160)
+texture = ExtResource("3_yahae")
+
+[node name="MapTower" type="Sprite2D" parent="." unique_id=1947943884]
+z_index = -50
+position = Vector2(1536, 160)
+texture = ExtResource("4_v7i3o")
+
+[node name="Player" type="Node2D" parent="." unique_id=1762991638]
+position = Vector2(420, 160)
+script = ExtResource("5_66ngm")
+unit_data = ExtResource("6_03edq")
+frames = ExtResource("7_22uqi")
+is_player = true
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Player" unique_id=492706273]
+sprite_frames = ExtResource("7_22uqi")
+animation = &"skill05"
+frame = 27
+frame_progress = 1.0
+offset = Vector2(0, -24)
+
+[node name="Camera" type="Camera2D" parent="Player" unique_id=1009105828]
+zoom = Vector2(1.6, 1.6)
+
+[node name="Enemy" type="Node2D" parent="." unique_id=1222719474]
+position = Vector2(660, 160)
+script = ExtResource("5_66ngm")
+unit_data = ExtResource("6_03edq")
+frames = ExtResource("7_22uqi")
+team = 2
+ai_enabled = true
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Enemy" unique_id=664251670]
+sprite_frames = ExtResource("7_22uqi")
+animation = &"nAttack"
+frame = 10
+frame_progress = 1.0
+offset = Vector2(0, -24)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=234634362]
+
+[node name="Result" type="Label" parent="HUD" unique_id=990001122]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -120.0
+offset_top = 90.0
+offset_right = 120.0
+offset_bottom = 130.0
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+
+[node name="BattleHUD" type="CanvasLayer" parent="." unique_id=990002233]
+script = ExtResource("8_hud")

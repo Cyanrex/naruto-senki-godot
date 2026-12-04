@@ -1,0 +1,877 @@
+{
+ "id": "Konan",
+ "source": "Unit/Ninja/Konan/Konan.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "Konan",
+    "attackValue": "5000",
+    "attackRangeX": "34",
+    "attackRangeY": "77",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Konan_Idle_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Idle_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Idle_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Idle_004"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Idle_005"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Konan_Walk_01"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "32"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Hurt_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Hurt_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Konan/konan_hurt.ogg"
+    }
+   ]
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Konan_AirHurt_01"
+    }
+   ]
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Konan_KnockDown_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_KnockDown_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_KnockDown_03"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "60"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_KnockDown_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_KnockDown_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_KnockDown_06"
+    }
+   ]
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Konan_Float_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Float_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Float_03"
+    }
+   ]
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Konan_KnockDown_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_KnockDown_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_KnockDown_03"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Konan/konan_dead.ogg"
+    }
+   ]
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "nAttack",
+    "attackValue": "60",
+    "attackRangeX": "16",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Konan_NAttack_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_NAttack_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_NAttack_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_NAttack_04"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_NAttack_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_NAttack_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_NAttack_06"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_NAttack_07"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_NAttack_08"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_NAttack_09"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_NAttack_10"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "16"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Konan/konan_combo.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_NAttack_11"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "bl_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_NAttack_12"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "bl_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_NAttack_13"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_NAttack_14"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_NAttack_15"
+    }
+   ]
+  },
+  {
+   "name": "skill01",
+   "data": {
+    "attackType": "stBuff",
+    "attackValue": "260",
+    "attackRangeX": "0",
+    "attackRangeY": "5",
+    "cd": "10",
+    "combatPoint": "0"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Konan/konan_skill1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill01_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill01_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill01_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill01_05"
+    },
+    {
+     "kind": "event",
+     "type": "setBuff",
+     "value": "5"
+    }
+   ]
+  },
+  {
+   "name": "skill02",
+   "data": {
+    "attackType": "bullet",
+    "attackValue": "260",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "15",
+    "combatPoint": "2600"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Konan/konan_skill2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill02_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill02_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill02_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill02_004"
+    },
+    {
+     "kind": "event",
+     "type": "setBullet",
+     "value": "PaperSpear"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill02_005"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    }
+   ]
+  },
+  {
+   "name": "skill03",
+   "data": {
+    "attackType": "cAttack",
+    "attackValue": "260",
+    "attackRangeX": "32",
+    "attackRangeY": "32",
+    "cd": "25",
+    "combatPoint": "4600"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill03_001"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Konan/konan_skill3.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill03_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill03_003"
+    },
+    {
+     "kind": "event",
+     "type": "setBullet",
+     "value": "PaperSrk"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill03_004"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill03_005"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill03_006"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill03_007"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill03_008"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Konan/konan_skill3_1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setBullet",
+     "value": "PaperSrk"
+    }
+   ]
+  },
+  {
+   "name": "skill04",
+   "data": {
+    "attackType": "cBuff",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "6",
+    "cd": "1",
+    "combatPoint": "5040"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setInvincible"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Konan/konan_skill4.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill04_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill04_05"
+    },
+    {
+     "kind": "event",
+     "type": "setSkillEffect",
+     "value": "smk"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill04_06"
+    },
+    {
+     "kind": "event",
+     "type": "setBuff",
+     "value": "17"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "reInvincible"
+    }
+   ]
+  },
+  {
+   "name": "skill05",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "360",
+    "attackRangeX": "16",
+    "attackRangeY": "48",
+    "cd": "1",
+    "combatPoint": "8400"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill05_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Konan/konan_skill5.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill05_03"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setInvincible"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill05_04"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "f2_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill05_05"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "f2_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill05_06"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "f2_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill05_07"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "f2_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill05_11"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setChargeB",
+     "value": "280"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill05_12"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/blade_damage.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill05_13"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/blade_damage.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill05_14"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill05_15"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill05_16"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill05_17"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill05_18"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill05_19"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setOugis",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill05_20"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setJump",
+     "value": "true"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill05_21"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill05_22"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill05_23"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill05_24"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Konan/konan_skill5_1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill05_25"
+    },
+    {
+     "kind": "event",
+     "type": "setMon",
+     "value": "PaperRain"
+    },
+    {
+     "kind": "event",
+     "type": "stopJump",
+     "value": "180"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill05_26"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill05_27"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill05_28"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "reInvincible"
+    }
+   ]
+  },
+  {
+   "name": "skill06",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill07",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill08",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill09",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill10",
+   "data": {
+    "attackType": "Idle",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "1"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill10_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill10_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill10_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill10_004"
+    }
+   ]
+  },
+  {
+   "name": "skill11",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "360",
+    "attackRangeX": "16",
+    "attackRangeY": "48",
+    "cd": "10"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill11_001"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "s_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill11_002"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill11_003"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "s_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Konan_Skill11_004"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    }
+   ]
+  },
+  {
+   "name": "skill12",
+   "data": {
+    "attackType": "Summon",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "0"
+   },
+   "steps": []
+  }
+ ]
+}

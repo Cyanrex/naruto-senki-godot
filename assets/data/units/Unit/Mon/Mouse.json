@@ -1,0 +1,100 @@
+{
+ "id": "Mouse",
+ "source": "Unit/Mon/Mouse.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "Mouse",
+    "attackValue": "0",
+    "attackRangeX": "29",
+    "attackRangeY": "15",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Mouse_Walk_01"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Mouse_Walk_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Mouse_Walk_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Mouse_Walk_03"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "360",
+    "attackRangeX": "16",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "ink_boom01"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/stick_damage.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "ink_boom02"
+    },
+    {
+     "kind": "event",
+     "type": "setDetonation",
+     "value": "0"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1036 @@
+{
+ "id": "Tsunade",
+ "source": "Unit/Ninja/Tsunade/Tsunade.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "Tsunade",
+    "attackValue": "6000",
+    "attackRangeX": "51",
+    "attackRangeY": "75",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Idle_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Idle_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Idle_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Idle_004"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Walk_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Walk_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Walk_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Walk_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Walk_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Walk_06"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "32"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Hurt_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Hurt_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Tsunade/Tsunade_hurt.ogg"
+    }
+   ]
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Tsunade_AirHurt_01"
+    }
+   ]
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Tsunade_KnockDown_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_KnockDown_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_KnockDown_03"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "60"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_KnockDown_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_KnockDown_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_KnockDown_06"
+    }
+   ]
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Float_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Float_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Float_03"
+    }
+   ]
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Tsunade_KnockDown_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_KnockDown_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_KnockDown_03"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Tsunade/Tsunade_dead.ogg"
+    }
+   ]
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "nAttack",
+    "attackValue": "120",
+    "attackRangeX": "16",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Tsunade_NAttack_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_NAttack_002"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_NAttack_003"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_NAttack_004"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_NAttack_005"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "8"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_NAttack_006"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_NAttack_007"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_NAttack_008"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_NAttack_009"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Tsunade/Tsunade_combo.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "16"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_NAttack_010"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_NAttack_011"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo3.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "l_hit"
+    }
+   ]
+  },
+  {
+   "name": "skill01",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "260",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "10",
+    "combatPoint": "1560"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill02_01"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Tsunade/Tsunade_skill2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill02_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/break_sound.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "a_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill02_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill02_04"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "a_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill02_06"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill02_07"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "a_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill02_08"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Tsunade/Tsunade_skill2_1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill02_09"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "a_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/break_sound.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill02_10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill02_11"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "a_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill02_12"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill02_14"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "a_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill02_15"
+    }
+   ]
+  },
+  {
+   "name": "skill02",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "660",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "15",
+    "combatPoint": "1980"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill01_01"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Tsunade/Tsunade_skill1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setCharge",
+     "value": "280"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill01_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill01_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill01_04"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_o.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill01_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill01_06"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill01_07"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill01_08"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill01_09"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "sl_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/damage_haken.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill01_10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill01_11"
+    }
+   ]
+  },
+  {
+   "name": "skill03",
+   "data": {
+    "attackType": "Summon",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "25"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill03_01"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Tsunade/Tsunade_skill3.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill03_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill03_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill03_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill03_05"
+    },
+    {
+     "kind": "event",
+     "type": "setClone",
+     "value": "15"
+    }
+   ]
+  },
+  {
+   "name": "skill04",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "560",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "1",
+    "combatPoint": "3360"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill04_01"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Tsunade/Tsunade_skill4_1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill04_02"
+    },
+    {
+     "kind": "event",
+     "type": "setCharge",
+     "value": "280"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill04_03"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "o_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_o.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill04_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill04_06"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill04_07"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "32"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill04_08"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Tsunade/Tsunade_skill4_2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "f_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_o2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill04_09"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill04_10"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill04_11"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill04_12"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setJump",
+     "value": "true"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill04_13"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "20"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill04_14"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill04_15"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill04_16"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill04_17"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill04_18"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Tsunade/Tsunade_skill4_3.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setMon",
+     "value": "Tuji"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/break_sound2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    }
+   ]
+  },
+  {
+   "name": "skill05",
+   "data": {
+    "attackType": "cBuff",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "12",
+    "cd": "1",
+    "combatPoint": "0"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill05_01"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setInvincible"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill05_02"
+    },
+    {
+     "kind": "event",
+     "type": "setOugis",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill05_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill05_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill05_06"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Tsunade/Tsunade_skill5.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill05_07"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill05_08"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill05_09"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill05_11"
+    },
+    {
+     "kind": "event",
+     "type": "setBuff",
+     "value": "18"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "reInvincible"
+    }
+   ]
+  },
+  {
+   "name": "skill06",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill07",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill08",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill09",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill10",
+   "data": {
+    "attackType": "Idle",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill10_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill10_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill10_03"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    }
+   ]
+  },
+  {
+   "name": "skill11",
+   "data": {
+    "attackType": "Walk",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill11_01"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill11_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill11_03"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill11_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill11_05"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill11_06"
+    }
+   ]
+  },
+  {
+   "name": "skill12",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "0",
+    "attackRangeX": "16",
+    "attackRangeY": "48",
+    "cd": "10000"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill12_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill12_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill12_03"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill12_04"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "8"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill12_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill12_06"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill12_07"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill12_08"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "16"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Tsunade/Tsunade_skill11.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill12_09"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsunade_Skill12_10"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo3.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    }
+   ]
+  }
+ ]
+}

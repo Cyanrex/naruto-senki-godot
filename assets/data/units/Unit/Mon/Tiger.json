@@ -1,0 +1,130 @@
+{
+ "id": "Tiger",
+ "source": "Unit/Mon/Tiger.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "Tiger",
+    "attackValue": "0",
+    "attackRangeX": "29",
+    "attackRangeY": "15",
+    "cd": "320"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Tiger_Idle_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tiger_Idle_002"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tiger_Idle_003"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Tiger_Move_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tiger_Move_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tiger_Move_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tiger_Move_004"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tiger_Move_005"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "1560",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Tiger_Attack_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "ink_boom01"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/stick_damage.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "ink_boom02"
+    },
+    {
+     "kind": "event",
+     "type": "setDetonation",
+     "value": "0"
+    }
+   ]
+  }
+ ]
+}

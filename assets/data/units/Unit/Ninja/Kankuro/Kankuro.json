@@ -1,0 +1,544 @@
+{
+ "id": "Kankuro",
+ "source": "Unit/Ninja/Kankuro/Kankuro.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "Kankuro",
+    "attackValue": "5500",
+    "attackRangeX": "45",
+    "attackRangeY": "75",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Idle_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Idle_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Idle_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Idle_04"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Walk_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Walk_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Walk_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Walk_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Walk_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Walk_06"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "32"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Hurt_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Hurt_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kankuro/kankuro_hurt.ogg"
+    }
+   ]
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kankuro_AirHurt_01"
+    }
+   ]
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kankuro_KnockDown_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_KnockDown_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "60"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_KnockDown_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_KnockDown_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_KnockDown_05"
+    }
+   ]
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Float_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Float_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Float_03"
+    }
+   ]
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kankuro_KnockDown_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_KnockDown_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kankuro/kankuro_dead.ogg"
+    }
+   ]
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "nAttack",
+    "attackValue": "60",
+    "attackRangeX": "16",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kankuro_NAttack_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_NAttack_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_NAttack_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_NAttack_04"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_NAttack_05"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "8"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_NAttack_06"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_NAttack_07"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_NAttack_08"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_NAttack_09"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "16"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_NAttack_10"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kankuro/kankuro_combo.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo3.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "l_hit"
+    }
+   ]
+  },
+  {
+   "name": "skill01",
+   "data": {
+    "attackType": "cBuff",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "10",
+    "combatPoint": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Skill01_01"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kankuro/kankuro_skill1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Skill01_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Skill01_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Skill01_05"
+    },
+    {
+     "kind": "event",
+     "type": "setClone",
+     "value": "0"
+    },
+    {
+     "kind": "event",
+     "type": "setBuff",
+     "value": "17"
+    }
+   ]
+  },
+  {
+   "name": "skill02",
+   "data": {
+    "attackType": "cBuff",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "15",
+    "cd": "15",
+    "combatPoint": "1680"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setMonAttack",
+     "value": "2"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kankuro/kankuro_skill2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Skill02_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Skill02_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Skill02_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Skill02_04"
+    }
+   ]
+  },
+  {
+   "name": "skill03",
+   "data": {
+    "attackType": "Summon",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "25",
+    "combatPoint": "2060"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kankuro/kankuro_skill3.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Skill03_01"
+    },
+    {
+     "kind": "event",
+     "type": "setMon",
+     "value": "Kuroari"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Skill03_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Skill03_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Skill03_04"
+    }
+   ]
+  },
+  {
+   "name": "skill04",
+   "data": {
+    "attackType": "cBuff",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "0",
+    "combatPoint": "0"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Skill04_01"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kankuro/kankuro_skill4.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "20"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Skill04_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Skill04_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Skill04_04"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "20"
+    },
+    {
+     "kind": "event",
+     "type": "setClone",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "name": "skill05",
+   "data": {
+    "attackType": "Summon",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "0",
+    "combatPoint": "0"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Skill05_01"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setInvincible"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Skill05_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setOugis",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kankuro_Skill05_03"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setClone",
+     "value": "2"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "reInvincible"
+    }
+   ]
+  },
+  {
+   "name": "skill06",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill07",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill08",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill09",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill10",
+   "data": {},
+   "steps": []
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "CenterData"
+source = "Unit/Tower/CenterData.xml"
+actions = Array[Dictionary]([{"name": "Idle", "data": {}, "steps": [{"kind": "frame", "frame": "htower"}]}, {"name": "Walk", "data": {}, "steps": []}, {"name": "Hurt", "data": {}, "steps": []}, {"name": "AirHurt", "data": {}, "steps": []}, {"name": "KnockDown", "data": {}, "steps": []}, {"name": "Float", "data": {}, "steps": []}, {"name": "Dead", "data": {}, "steps": [{"kind": "frame", "frame": "htower"}]}])

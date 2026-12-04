@@ -1,0 +1,764 @@
+{
+ "id": "Jiraiya",
+ "source": "Unit/Ninja/Jiraiya/Jiraiya.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "Jiraiya",
+    "attackValue": "6000",
+    "attackRangeX": "70",
+    "attackRangeY": "80",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Idle_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Idle_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Idle_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Idle_004"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Walk_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Walk_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Walk_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Walk_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Walk_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Walk_06"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "32"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Hurt_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Hurt_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Hurt_03"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Jiraiya/jiraiya_hurt.ogg"
+    }
+   ]
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_AirHurt_01"
+    }
+   ]
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_KnockDown_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_KnockDown_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_KnockDown_03"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "60"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_KnockDown_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_KnockDown_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_KnockDown_06"
+    }
+   ]
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Float_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Float_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Float_03"
+    }
+   ]
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_KnockDown_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_KnockDown_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_KnockDown_03"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Jiraiya/jiraiya_dead.ogg"
+    }
+   ]
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "nAttack",
+    "attackValue": "80",
+    "attackRangeX": "16",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_NAttack_12"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_NAttack_13"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_NAttack_14"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_NAttack_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_NAttack_02"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "8"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_NAttack_03"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_NAttack_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_NAttack_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_NAttack_06"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_NAttack_07"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "16"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_NAttack_08"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Jiraiya/jiraiya_combo.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo3.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "l_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_NAttack_09"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_NAttack_10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_NAttack_11"
+    }
+   ]
+  },
+  {
+   "name": "skill01",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "460",
+    "attackRangeX": "32",
+    "attackRangeY": "48",
+    "cd": "10",
+    "combatPoint": "920"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Jiraiya/jiraiya_skill1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill01_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill01_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill01_04"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "bl_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill01_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill01_06"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "bl_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill01_07"
+    }
+   ]
+  },
+  {
+   "name": "skill02",
+   "data": {
+    "attackType": "Summon",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "10",
+    "cd": "15",
+    "combatPoint": "1460"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill02_01"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Jiraiya/jiraiya_skill2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill02_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill02_03"
+    },
+    {
+     "kind": "event",
+     "type": "setMon",
+     "value": "Yataikuzu"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    }
+   ]
+  },
+  {
+   "name": "skill03",
+   "data": {
+    "attackType": "cAttack",
+    "attackValue": "660",
+    "attackRangeX": "16",
+    "attackRangeY": "48",
+    "cd": "25",
+    "combatPoint": "1980"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Jiraiya/jiraiya_skill3.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill03_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill03_002"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/goukakyu.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill03_003"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill03_004"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill03_005"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill03_006"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill03_007"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill03_008"
+    }
+   ]
+  },
+  {
+   "name": "skill04",
+   "data": {
+    "attackType": "cAttack",
+    "attackValue": "460",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "25",
+    "combatPoint": "2760"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill04_01"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Jiraiya/jiraiya_skill4.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill04_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill04_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill04_04"
+    },
+    {
+     "kind": "event",
+     "type": "setCharge",
+     "value": "280"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill04_05"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_rasen.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill04_06"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_rasen.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill04_07"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill04_08"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_rasen.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill04_09"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_rasen.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill04_10"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    }
+   ]
+  },
+  {
+   "name": "skill05",
+   "data": {
+    "attackType": "Transform",
+    "attackValue": "1160",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "1"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill05_02"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setInvincible"
+    },
+    {
+     "kind": "event",
+     "type": "setOugis",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill05_17"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill05_18"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Jiraiya/jiraiya_skill5_1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill05_19"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill05_20"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "20"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill05_21"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "20"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill05_22"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Jiraiya/jiraiya_skill5_2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill05_23"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Jiraiya_Skill05_24"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "30"
+    },
+    {
+     "kind": "event",
+     "type": "setSkillEffect",
+     "value": "smk"
+    },
+    {
+     "kind": "event",
+     "type": "setTransform",
+     "value": "40"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "reInvincible"
+    }
+   ]
+  }
+ ]
+}

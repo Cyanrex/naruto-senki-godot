@@ -1,0 +1,211 @@
+{
+ "id": "PaperRain",
+ "source": "Unit/Mon/PaperRain.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "PaperRain",
+    "attackValue": "0",
+    "attackRangeX": "51",
+    "attackRangeY": "11",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "PaperRain_Move_001"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "PaperRain_Move_001"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "PaperRain_Move_001"
+    }
+   ]
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "460",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "PaperRain_Move_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "PaperRain_Move_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "PaperRain_Move_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "PaperRain_Move_004"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "PaperRain_Move_005"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "PaperRain_Move_006"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "PaperRain_Move_007"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "PaperRain_Move_008"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "PaperRain_Move_009"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "PaperRain_Move_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "PaperRain_Move_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "PaperRain_Move_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "PaperRain_Move_004"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "PaperRain_Move_005"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "PaperRain_Move_006"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "PaperRain_Move_007"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "PaperRain_Move_008"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "PaperRain_Move_009"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDetonation",
+     "value": "0"
+    }
+   ]
+  }
+ ]
+}

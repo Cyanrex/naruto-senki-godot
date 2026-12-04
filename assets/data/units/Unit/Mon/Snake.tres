@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "Snake"
+source = "Unit/Mon/Snake.xml"
+actions = Array[Dictionary]([{"name": "Idle", "data": {"attackType": "Snake", "attackValue": "0", "attackRangeX": "51", "attackRangeY": "11", "cd": "320"}, "steps": [{"kind": "frame", "frame": "Snake_Walk_01"}]}, {"name": "Walk", "data": {}, "steps": [{"kind": "frame", "frame": "Snake_Walk_01"}, {"kind": "frame", "frame": "Snake_Walk_02"}, {"kind": "frame", "frame": "Snake_Walk_03"}]}, {"name": "Hurt", "data": {}, "steps": []}, {"name": "AirHurt", "data": {}, "steps": []}, {"name": "KnockDown", "data": {}, "steps": []}, {"name": "Float", "data": {}, "steps": []}, {"name": "Dead", "data": {}, "steps": []}, {"name": "nAttack", "data": {"attackType": "aAttack", "attackValue": "260", "attackRangeX": "16", "attackRangeY": "48", "cd": "0"}, "steps": [{"kind": "frame", "frame": "ink_boom01"}, {"kind": "event", "type": "setAttackBox", "value": "c_hit"}, {"kind": "frame", "frame": "ink_boom02"}, {"kind": "event", "type": "setDetonation", "value": "0"}]}])

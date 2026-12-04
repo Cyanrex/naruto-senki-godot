@@ -1,0 +1,893 @@
+{
+ "id": "Chiyo",
+ "source": "Unit/Ninja/Chiyo/Chiyo.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "Chiyo",
+    "attackValue": "6000",
+    "attackRangeX": "45",
+    "attackRangeY": "65",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Idle_001"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Idle_002"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Idle_003"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Walk_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Walk_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Walk_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Walk_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Walk_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Walk_06"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "32"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Hurt_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Hurt_02"
+    }
+   ]
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Chiyo_AirHurt_01"
+    }
+   ]
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Chiyo_KnockDown_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_KnockDown_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "60"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_KnockDown_03"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "60"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_KnockDown_04"
+    }
+   ]
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Float_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Float_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Float_03"
+    }
+   ]
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Chiyo_KnockDown_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_KnockDown_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Chiyo/Chiyo_dead.ogg"
+    }
+   ]
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "nAttack",
+    "attackValue": "80",
+    "attackRangeX": "16",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Chiyo_NAttack_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_NAttack_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_NAttack_03"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_NAttack_04"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "8"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_NAttack_05"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_NAttack_06"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_NAttack_07"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "16"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_NAttack_08"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Chiyo/Chiyo_combo.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo3.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "l_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    }
+   ]
+  },
+  {
+   "name": "skill01",
+   "data": {
+    "attackType": "cBuff",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "10",
+    "combatPoint": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill01_01"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Chiyo/Chiyo_skill1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill01_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill01_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill01_04"
+    },
+    {
+     "kind": "event",
+     "type": "setClone",
+     "value": "0"
+    },
+    {
+     "kind": "event",
+     "type": "setBuff",
+     "value": "17"
+    }
+   ]
+  },
+  {
+   "name": "skill02",
+   "data": {
+    "attackType": "cBuff",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "15",
+    "cd": "15",
+    "combatPoint": "0"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Chiyo/Chiyo_skill2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setMonAttack",
+     "value": "1"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill02_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill02_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill02_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill02_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill02_02"
+    }
+   ]
+  },
+  {
+   "name": "skill03",
+   "data": {
+    "attackType": "Summon",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "25",
+    "combatPoint": "2460"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Chiyo/Chiyo_skill3.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setMonAttack",
+     "value": "2"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill03_01"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/kuilei.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill03_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill03_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill03_04"
+    }
+   ]
+  },
+  {
+   "name": "skill04",
+   "data": {
+    "attackType": "GroupBuff",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "10",
+    "cd": "0",
+    "combatPoint": "0"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setInvincible"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill04_001"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Chiyo/Chiyo_skill4.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setBuff",
+     "value": "1000"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill04_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill04_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill04_004"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "reInvincible"
+    }
+   ]
+  },
+  {
+   "name": "skill05",
+   "data": {
+    "attackType": "cAttack",
+    "attackValue": "660",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "0",
+    "combatPoint": "0"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_003"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/poof.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_004"
+    },
+    {
+     "kind": "event",
+     "type": "setOugis",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_005"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Chiyo/Chiyo_skill5.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_006"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_007"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_008"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setInvincible"
+    },
+    {
+     "kind": "event",
+     "type": "setMon",
+     "value": "Sanbao"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_009"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_010"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_011"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_012"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_009"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_010"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_011"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_009"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_010"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_011"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_012"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_013"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_014"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_015"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_016"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_017"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "o2_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_h.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_018"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_019"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/poof.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_020"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_021"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Chiyo/Chiyo_skill5_1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_022"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_023"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_024"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_025"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_024"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_025"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "o_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_026"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/poof.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_027"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_028"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_029"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "f_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_o2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_030"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_031"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/poof.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_032"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_033"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_034"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_035"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/blade_damage.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_036"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_037"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/poof.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_038"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_039"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_040"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_041"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Chiyo/Chiyo_skill5_2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_042"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_043"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_044"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "f_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_h.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_045"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_046"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_047"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/poof.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Chiyo_Skill05_048"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "reInvincible"
+    }
+   ]
+  },
+  {
+   "name": "skill06",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill07",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill08",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill09",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill10",
+   "data": {},
+   "steps": []
+  }
+ ]
+}

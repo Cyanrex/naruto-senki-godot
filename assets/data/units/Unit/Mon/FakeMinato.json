@@ -1,0 +1,219 @@
+{
+ "id": "FakeMinato",
+ "source": "Unit/Mon/FakeMinato.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "Itachi",
+    "attackValue": "0",
+    "attackRangeX": "51",
+    "attackRangeY": "11",
+    "cd": "112"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "FackMinato_Move_001"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "FackMinato_Move_001"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "cAttack",
+    "attackValue": "760",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "FackMinato_Move_001"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/poof.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "FackMinato_Move_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "FackMinato_Move_003"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "o_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "FackMinato_Move_004"
+    },
+    {
+     "kind": "frame",
+     "frame": "FackMinato_Move_005"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/hiraishin_effect.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "FackMinato_Move_006"
+    },
+    {
+     "kind": "frame",
+     "frame": "FackMinato_Move_007"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "o_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "FackMinato_Move_008"
+    },
+    {
+     "kind": "frame",
+     "frame": "FackMinato_Move_009"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/hiraishin_effect.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "FackMinato_Move_010"
+    },
+    {
+     "kind": "frame",
+     "frame": "FackMinato_Move_011"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "o_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "FackMinato_Move_012"
+    },
+    {
+     "kind": "frame",
+     "frame": "FackMinato_Move_013"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/hiraishin_effect.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "FackMinato_Move_014"
+    },
+    {
+     "kind": "frame",
+     "frame": "FackMinato_Move_015"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "o_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "FackMinato_Move_016"
+    },
+    {
+     "kind": "frame",
+     "frame": "FackMinato_Move_017"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/hiraishin_effect.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ts_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "FackMinato_Move_018"
+    },
+    {
+     "kind": "frame",
+     "frame": "FackMinato_Move_019"
+    },
+    {
+     "kind": "event",
+     "type": "setDetonation",
+     "value": "0"
+    },
+    {
+     "kind": "frame",
+     "frame": "FackMinato_Move_020"
+    }
+   ]
+  }
+ ]
+}

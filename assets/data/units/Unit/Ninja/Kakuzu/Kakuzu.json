@@ -1,0 +1,697 @@
+{
+ "id": "Kakuzu",
+ "source": "Unit/Ninja/Kakuzu/Kakuzu.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "Kakuzu",
+    "attackValue": "5000",
+    "attackRangeX": "63",
+    "attackRangeY": "80",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Idle_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Idle_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Idle_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Idle_004"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Walk_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Walk_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Walk_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Walk_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Walk_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Walk_06"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "32"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Hurt_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Hurt_02"
+    }
+   ]
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_AirHurt_001"
+    }
+   ]
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_KnockDown_001"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_KnockDown_002"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "60"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_KnockDown_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_KnockDown_004"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_KnockDown_005"
+    }
+   ]
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Float_001"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Float_002"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Float_003"
+    }
+   ]
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_KnockDown_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_KnockDown_002"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kakuzu/Kakuzu_dead.ogg"
+    }
+   ]
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "nAttack",
+    "attackValue": "80",
+    "attackRangeX": "16",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_NAttack_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_NAttack_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_NAttack_003"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_NAttack_004"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_NAttack_005"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "8"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_NAttack_006"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_NAttack_007"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_NAttack_008"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_NAttack_009"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kakuzu/Kakuzu_combo.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "16"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_NAttack_012"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_NAttack_010"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "l_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_NAttack_011"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/kong.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    }
+   ]
+  },
+  {
+   "name": "skill01",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "10",
+    "combatPoint": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Skill01_001"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kakuzu/Kakuzu_skill1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Skill01_002"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setTrade"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "20"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Skill01_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Skill01_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Skill01_004"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Skill01_005"
+    }
+   ]
+  },
+  {
+   "name": "skill02",
+   "data": {
+    "attackType": "cAttack",
+    "attackValue": "460",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "15",
+    "combatPoint": "1840"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Skill03_001"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kakuzu/Kakuzu_skill2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Skill03_002"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "o_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Skill03_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Skill03_004"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ab_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Skill03_005"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Skill03_006"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ct_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Skill03_007"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Skill03_008"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Skill03_009"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Skill03_010"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kakuzu/Kakuzu_skill2_1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "bc_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Skill03_011"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Skill03_012"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "30"
+    }
+   ]
+  },
+  {
+   "name": "skill03",
+   "data": {
+    "attackType": "cBuff",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "15",
+    "cd": "20",
+    "combatPoint": "0"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kakuzu/Kakuzu_skill3.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Skill02_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Skill02_002"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Skill02_003"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Skill02_004"
+    },
+    {
+     "kind": "event",
+     "type": "setBuff",
+     "value": "17"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "20"
+    }
+   ]
+  },
+  {
+   "name": "skill04",
+   "data": {
+    "attackType": "Summon",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "1",
+    "combatPoint": "0"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setInvincible"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Skill04_001"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kakuzu/Kakuzu_skill4.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Skill04_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Skill04_003"
+    },
+    {
+     "kind": "event",
+     "type": "setClone",
+     "value": "0"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "reInvincible"
+    }
+   ]
+  },
+  {
+   "name": "skill05",
+   "data": {
+    "attackType": "cBuff",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "15",
+    "cd": "1",
+    "combatPoint": "0"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setInvincible"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_KnockDown_001"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_KnockDown_002"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "50"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_KnockDown_003"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_KnockDown_004"
+    },
+    {
+     "kind": "event",
+     "type": "setOugis",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_KnockDown_005"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "addHP"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Skill05_001"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakuzu_Skill05_002"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "reInvincible"
+    }
+   ]
+  },
+  {
+   "name": "skill06",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill07",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill08",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill09",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill10",
+   "data": {
+    "attackType": "Idle",
+    "attackValue": "660",
+    "attackRangeX": "16",
+    "attackRangeY": "32",
+    "cd": "10"
+   },
+   "steps": []
+  },
+  {
+   "name": "skill11",
+   "data": {
+    "attackType": "Walk",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "15"
+   },
+   "steps": []
+  },
+  {
+   "name": "skill12",
+   "data": {
+    "attackType": "nAttack",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "0"
+   },
+   "steps": []
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "Suiji"
+source = "Unit/Mon/Suiji.xml"
+actions = Array[Dictionary]([{"name": "Idle", "data": {"attackType": "Suiji", "attackValue": "0", "attackRangeX": "51", "attackRangeY": "11", "cd": "224"}, "steps": [{"kind": "frame", "frame": "Suiji_Move_001"}]}, {"name": "Walk", "data": {}, "steps": [{"kind": "frame", "frame": "Suiji_Move_001"}]}, {"name": "Hurt", "data": {}, "steps": []}, {"name": "AirHurt", "data": {}, "steps": []}, {"name": "KnockDown", "data": {}, "steps": []}, {"name": "Float", "data": {}, "steps": []}, {"name": "Dead", "data": {}, "steps": [{"kind": "frame", "frame": "Suiji_Move_001"}]}, {"name": "nAttack", "data": {"attackType": "aAttack", "attackValue": "760", "attackRangeX": "0", "attackRangeY": "48", "cd": "0"}, "steps": [{"kind": "frame", "frame": "Suiji_Move_001"}, {"kind": "event", "type": "setAttackBox", "value": "b_hit"}, {"kind": "frame", "frame": "Suiji_Move_002"}, {"kind": "frame", "frame": "Suiji_Move_003"}, {"kind": "event", "type": "setAttackBox", "value": "b_hit"}, {"kind": "frame", "frame": "Suiji_Move_004"}, {"kind": "event", "type": "setDetonation", "value": "0"}]}])

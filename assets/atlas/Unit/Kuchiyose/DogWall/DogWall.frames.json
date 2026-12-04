@@ -1,0 +1,1 @@
+{"source": "Unit/Kuchiyose/DogWall/DogWall.plist", "texture": "DogWall.pvr.ccz", "atlas": [512, 128], "frames": {"DogWall_Move_01": [2, 2, 87, 119], "DogWall_Move_02": [91, 2, 87, 119], "DogWall_Move_03": [180, 2, 87, 119], "DogWall_Move_04": [269, 2, 87, 119], "DogWall_Move_05": [358, 2, 87, 119]}}

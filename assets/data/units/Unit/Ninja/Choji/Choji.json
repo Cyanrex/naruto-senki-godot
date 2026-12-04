@@ -1,0 +1,959 @@
+{
+ "id": "Choji",
+ "source": "Unit/Ninja/Choji/Choji.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "Choji",
+    "attackValue": "6000",
+    "attackRangeX": "51",
+    "attackRangeY": "78",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Choji_Idle_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Idle_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Idle_03"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Choji_Walk_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Walk_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Walk_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Walk_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Walk_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Walk_06"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "32"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Hurt_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Hurt_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Choji/Choji_hurt.ogg"
+    }
+   ]
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Choji_AirHurt_01"
+    }
+   ]
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Choji_KnockDown_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_KnockDown_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_KnockDown_03"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "60"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_KnockDown_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_KnockDown_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_KnockDown_06"
+    }
+   ]
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Choji_Float_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Float_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Float_03"
+    }
+   ]
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Choji_KnockDown_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_KnockDown_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_KnockDown_03"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Choji/Choji_dead.ogg"
+    }
+   ]
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "nAttack",
+    "attackValue": "80",
+    "attackRangeX": "16",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Choji_NAttack_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_NAttack_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_NAttack_03"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_NAttack_04"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_NAttack_05"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "8"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_NAttack_06"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_NAttack_07"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_NAttack_08"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_NAttack_09"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "16"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Choji/Choji_combo.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_NAttack_10"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo3.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "l_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    }
+   ]
+  },
+  {
+   "name": "skill01",
+   "data": {
+    "attackType": "dcBuff",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "15",
+    "cd": "20",
+    "combatPoint": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill01_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Choji/Choji_skill1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill01_03"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "30"
+    },
+    {
+     "kind": "event",
+     "type": "setBuff",
+     "value": "200"
+    }
+   ]
+  },
+  {
+   "name": "skill02",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "360",
+    "attackRangeX": "16",
+    "attackRangeY": "48",
+    "cd": "15",
+    "combatPoint": "1440"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Choji/Choji_skill2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill02_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill02_05"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_l.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill02_06"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill02_08"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill02_09"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill02_05"
+    },
+    {
+     "kind": "event",
+     "type": "setChargeB",
+     "value": "196"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill02_06"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_l.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill02_07"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill02_08"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill02_09"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill02_10"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    }
+   ]
+  },
+  {
+   "name": "skill03",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "960",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "25",
+    "combatPoint": "1920"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Choji/Choji_skill3.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill03_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill03_02"
+    },
+    {
+     "kind": "event",
+     "type": "setJump",
+     "value": "true"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "30"
+    },
+    {
+     "kind": "event",
+     "type": "setSkillEffect",
+     "value": "smk"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill03_03"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "30"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill03_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill03_05"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_h.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill03_06"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill03_07"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill03_08"
+    },
+    {
+     "kind": "event",
+     "type": "setSkillEffect",
+     "value": "smk"
+    }
+   ]
+  },
+  {
+   "name": "skill04",
+   "data": {
+    "attackType": "Summon",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "1",
+    "combatPoint": "3480"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill04_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Choji/Choji_skill4.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setSkillEffect",
+     "value": "smk"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill04_03"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "20"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill04_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill04_05"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill04_06"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill04_07"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill04_08"
+    },
+    {
+     "kind": "event",
+     "type": "setMon",
+     "value": "ChuiDi"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "60"
+    },
+    {
+     "kind": "event",
+     "type": "setSkillEffect",
+     "value": "smk"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    }
+   ]
+  },
+  {
+   "name": "skill05",
+   "data": {
+    "attackType": "cBuff",
+    "attackValue": "460",
+    "attackRangeX": "0",
+    "attackRangeY": "15",
+    "cd": "0",
+    "combatPoint": "8000"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setInvincible"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill05_01"
+    },
+    {
+     "kind": "event",
+     "type": "setOugis",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill05_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "20"
+    },
+    {
+     "kind": "event",
+     "type": "setSkillEffect",
+     "value": "smk"
+    },
+    {
+     "kind": "event",
+     "type": "setBuff",
+     "value": "18"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "reInvincible"
+    }
+   ]
+  },
+  {
+   "name": "skill06",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill07",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill08",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill09",
+   "data": {
+    "attackType": "Idle",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "1"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill09_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill09_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill09_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill09_004"
+    }
+   ]
+  },
+  {
+   "name": "skill10",
+   "data": {
+    "attackType": "nAttack",
+    "attackValue": "100",
+    "attackRangeX": "0",
+    "attackRangeY": "16",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill10_001"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill10_002"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill10_003"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "l_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill10_004"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill10_005"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "16"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill10_006"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Choji/Choji_combo.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill10_007"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill10_008"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo3.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    }
+   ]
+  },
+  {
+   "name": "skill11",
+   "data": {
+    "attackType": "Walk",
+    "attackValue": "660",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill11_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill11_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill11_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill11_004"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill11_005"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill11_006"
+    }
+   ]
+  },
+  {
+   "name": "skill12",
+   "data": {
+    "attackType": "nAttack",
+    "attackValue": "100",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill10_001"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill10_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill10_003"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "l_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill10_004"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill10_005"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Choji/Choji_skill10.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "16"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill10_006"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill10_007"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "l_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Choji_Skill10_008"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo3.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,648 @@
+{
+ "id": "Shikamaru",
+ "source": "Unit/Ninja/Shikamaru/Shikamaru.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "Shikamaru",
+    "attackValue": "5000",
+    "attackRangeX": "40",
+    "attackRangeY": "78",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Idle_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Idle_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Idle_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Idle_004"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Idle_005"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Walk_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Walk_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Walk_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Walk_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Walk_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Walk_06"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "32"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Hurt_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Hurt_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Hurt_03"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Shikamaru/Shikamaru_hurt.ogg"
+    }
+   ]
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_AirHurt_01"
+    }
+   ]
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_KnockDown_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_KnockDown_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "60"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_KnockDown_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_KnockDown_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_KnockDown_05"
+    }
+   ]
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Float_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Float_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Float_03"
+    }
+   ]
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_KnockDown_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_KnockDown_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Shikamaru/Shikamaru_dead.ogg"
+    }
+   ]
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "nAttack",
+    "attackValue": "60",
+    "attackRangeX": "16",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_NAttack_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_NAttack_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_NAttack_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_NAttack_04"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_NAttack_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_NAttack_06"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_NAttack_07"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "8"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_NAttack_08"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_NAttack_09"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_NAttack_10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_NAttack_11"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_NAttack_12"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "16"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_NAttack_13"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Shikamaru/Shikamaru_combo.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_NAttack_14"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_NAttack_15"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "l_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo3.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_NAttack_16"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_NAttack_17"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_NAttack_18"
+    }
+   ]
+  },
+  {
+   "name": "skill01",
+   "data": {
+    "attackType": "Command",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "15",
+    "cd": "10",
+    "combatPoint": "0"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Shikamaru/Shikamaru_skill01.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Skill01_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Skill01_002"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Skill01_003"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "100"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setGainCKR"
+    }
+   ]
+  },
+  {
+   "name": "skill02",
+   "data": {
+    "attackType": "Summon",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "15",
+    "combatPoint": "1460"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Shikamaru/Shikamaru_skill02.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Skill02_001"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Shikamaru/yingzi.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Skill02_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Skill02_003"
+    },
+    {
+     "kind": "event",
+     "type": "setMon",
+     "value": "KageFeng"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "20"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Skill02_001"
+    }
+   ]
+  },
+  {
+   "name": "skill03",
+   "data": {
+    "attackType": "Summon",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "25",
+    "combatPoint": "0"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Shikamaru/Shikamaru_skill03.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Skill03_01"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Shikamaru/yingzi.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Skill03_02"
+    },
+    {
+     "kind": "event",
+     "type": "setMon",
+     "value": "Kage"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "20"
+    }
+   ]
+  },
+  {
+   "name": "skill04",
+   "data": {
+    "attackType": "Summon",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "1",
+    "combatPoint": "0"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Skill04_01"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Shikamaru/Shikamaru_skill04.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setJump",
+     "value": "false"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Skill04_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Skill04_03"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Skill04_04"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/kuwu.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setMon",
+     "value": "QuanRen"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Skill04_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Skill04_06"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "30"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Skill04_07"
+    }
+   ]
+  },
+  {
+   "name": "skill05",
+   "data": {
+    "attackType": "Summon",
+    "attackValue": "200",
+    "attackRangeX": "48",
+    "attackRangeY": "48",
+    "cd": "1",
+    "combatPoint": "0"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setInvincible"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Skill05_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Skill05_03"
+    },
+    {
+     "kind": "event",
+     "type": "setOugis",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Skill05_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Skill05_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Skill03_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Skill03_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Shikamaru/Shikamaru_skill5.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setTrap",
+     "value": "KageBom"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Shikamaru/yingzi.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "300"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Skill05_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Skill05_06"
+    },
+    {
+     "kind": "frame",
+     "frame": "Shikamaru_Skill05_07"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "reInvincible"
+    }
+   ]
+  },
+  {
+   "name": "skill06",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill07",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill08",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill09",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill10",
+   "data": {},
+   "steps": []
+  }
+ ]
+}

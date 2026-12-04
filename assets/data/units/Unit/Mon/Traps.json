@@ -1,0 +1,133 @@
+{
+ "id": "Traps",
+ "source": "Unit/Mon/Traps.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "Traps",
+    "attackValue": "0",
+    "attackRangeX": "51",
+    "attackRangeY": "11",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Traps_Move_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Traps_Move_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Traps_Move_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Traps_Move_004"
+    },
+    {
+     "kind": "frame",
+     "frame": "Traps_Move_005"
+    },
+    {
+     "kind": "frame",
+     "frame": "Traps_Move_006"
+    },
+    {
+     "kind": "frame",
+     "frame": "Traps_Move_007"
+    },
+    {
+     "kind": "frame",
+     "frame": "Traps_Move_008"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Traps_Move_001"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "1960",
+    "attackRangeX": "32",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/poof.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Traps_Attack_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Traps_Attack_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Traps_Attack_004"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Traps_Attack_005"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "20"
+    },
+    {
+     "kind": "event",
+     "type": "setDetonation",
+     "value": "0"
+    }
+   ]
+  }
+ ]
+}

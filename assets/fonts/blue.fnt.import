@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://blln5rjfyv8bc"
+path="res://.godot/imported/blue.fnt-5c5f03fd65856b6315b040e807835851.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/blue.fnt"
+dest_files=["res://.godot/imported/blue.fnt-5c5f03fd65856b6315b040e807835851.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

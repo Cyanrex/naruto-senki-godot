@@ -1,0 +1,160 @@
+{
+ "id": "SandBall",
+ "source": "Unit/Mon/SandBall.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "SandBall",
+    "attackValue": "0",
+    "attackRangeX": "51",
+    "attackRangeY": "11",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "SandBall_Move_01"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "SandBall_Move_01"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "660",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "findTarget"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setTransport"
+    },
+    {
+     "kind": "frame",
+     "frame": "SandBall_Move_01"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "SandBall_Move_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "SandBall_Move_03"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "SandBall_Move_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "SandBall_Move_06"
+    },
+    {
+     "kind": "frame",
+     "frame": "SandBall_Move_07"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ct_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "SandBall_Move_08"
+    },
+    {
+     "kind": "frame",
+     "frame": "SandBall_Move_09"
+    },
+    {
+     "kind": "frame",
+     "frame": "SandBall_Move_10"
+    },
+    {
+     "kind": "frame",
+     "frame": "SandBall_Move_11"
+    },
+    {
+     "kind": "frame",
+     "frame": "SandBall_Move_12"
+    },
+    {
+     "kind": "frame",
+     "frame": "SandBall_Move_13"
+    },
+    {
+     "kind": "frame",
+     "frame": "SandBall_Move_14"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/stick_damage.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "SandBall_Move_15"
+    },
+    {
+     "kind": "event",
+     "type": "setDetonation",
+     "value": "0"
+    }
+   ]
+  }
+ ]
+}

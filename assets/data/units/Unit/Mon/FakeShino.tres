@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "FakeShino"
+source = "Unit/Mon/FakeShino.xml"
+actions = Array[Dictionary]([{"name": "Idle", "data": {"attackType": "Deidara", "attackValue": "0", "attackRangeX": "51", "attackRangeY": "11", "cd": "224"}, "steps": [{"kind": "frame", "frame": "Shino_Idle_001"}, {"kind": "frame", "frame": "Shino_Idle_002"}, {"kind": "frame", "frame": "Shino_Idle_003"}, {"kind": "frame", "frame": "Shino_Idle_004"}]}, {"name": "Walk", "data": {}, "steps": [{"kind": "frame", "frame": "Shino_Walk_01"}, {"kind": "frame", "frame": "Shino_Walk_02"}, {"kind": "frame", "frame": "Shino_Walk_03"}, {"kind": "frame", "frame": "Shino_Walk_04"}, {"kind": "frame", "frame": "Shino_Walk_05"}, {"kind": "frame", "frame": "Shino_Walk_06"}]}, {"name": "Hurt", "data": {}, "steps": []}, {"name": "AirHurt", "data": {}, "steps": []}, {"name": "KnockDown", "data": {}, "steps": []}, {"name": "Float", "data": {}, "steps": []}, {"name": "Dead", "data": {}, "steps": []}, {"name": "nAttack", "data": {"attackType": "aAttack", "attackValue": "760", "attackRangeX": "15", "attackRangeY": "48", "cd": "0"}, "steps": [{"kind": "frame", "frame": "BugClone_Move_001"}, {"kind": "event", "type": "setSound", "value": "Audio/Shino/Shino_skill2_1.ogg"}, {"kind": "event", "type": "setAttackBox", "value": "s_hit"}, {"kind": "frame", "frame": "BugClone_Move_002"}, {"kind": "frame", "frame": "BugClone_Move_003"}, {"kind": "event", "type": "setAttackBox", "value": "s_hit"}, {"kind": "frame", "frame": "BugClone_Move_004"}, {"kind": "event", "type": "setDetonation", "value": "0"}]}])

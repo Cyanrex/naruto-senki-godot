@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "Hasan"
+source = "Unit/Mon/Hasan.xml"
+actions = Array[Dictionary]([{"name": "Idle", "data": {"attackType": "Hasan", "attackValue": "0", "attackRangeX": "51", "attackRangeY": "11", "cd": "224"}, "steps": [{"kind": "frame", "frame": "Hasan_Move_01"}]}, {"name": "Walk", "data": {}, "steps": [{"kind": "frame", "frame": "Hasan_Move_01"}]}, {"name": "Hurt", "data": {}, "steps": []}, {"name": "AirHurt", "data": {}, "steps": []}, {"name": "KnockDown", "data": {}, "steps": []}, {"name": "Float", "data": {}, "steps": []}, {"name": "Dead", "data": {}, "steps": [{"kind": "frame", "frame": "Hasan_Move_01"}]}, {"name": "nAttack", "data": {"attackType": "aAttack", "attackValue": "1260", "attackRangeX": "0", "attackRangeY": "48", "cd": "0"}, "steps": [{"kind": "event", "type": "setSound", "value": "Audio/Neji/Neji_skill5_5.ogg"}, {"kind": "frame", "frame": "Hasan_Move_01"}, {"kind": "event", "type": "setAttackBox", "value": "bf_hit"}, {"kind": "event", "type": "setDSound", "value": "Audio/Effect/damage_i.ogg"}, {"kind": "event", "type": "setDelay", "value": "10"}, {"kind": "frame", "frame": "Hasan_Move_02"}, {"kind": "frame", "frame": "Hasan_Move_03"}, {"kind": "event", "type": "setAttackBox", "value": "ac_hit"}, {"kind": "event", "type": "setDSound", "value": "Audio/Effect/damage_i.ogg"}, {"kind": "event", "type": "setDetonation", "value": "0"}]}])

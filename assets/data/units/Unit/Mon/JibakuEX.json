@@ -1,0 +1,181 @@
+{
+ "id": "JibakuEX",
+ "source": "Unit/Mon/JibakuEX.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "JibakuEX",
+    "attackValue": "0",
+    "attackRangeX": "51",
+    "attackRangeY": "11",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "JibakuEX_Move_001"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "JibakuEX_Move_001"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "JibakuEX_Move_001"
+    }
+   ]
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "400",
+    "attackRangeX": "280",
+    "attackRangeY": "128",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "JibakuEX_Move_001"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ab_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "JibakuEX_Move_002"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ab_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "JibakuEX_Move_003"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ab_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "JibakuEX_Move_004"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ab_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "JibakuEX_Move_005"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ab_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "JibakuEX_Move_006"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/bom.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ab_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "JibakuEX_Move_007"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ab_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "JibakuEX_Move_008"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ab_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "JibakuEX_Move_009"
+    },
+    {
+     "kind": "frame",
+     "frame": "JibakuEX_Move_010"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "JibakuEX_Move_011"
+    },
+    {
+     "kind": "frame",
+     "frame": "JibakuEX_Move_012"
+    },
+    {
+     "kind": "frame",
+     "frame": "JibakuEX_Move_013"
+    },
+    {
+     "kind": "event",
+     "type": "setDetonation",
+     "value": "0"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,567 @@
+{
+ "id": "Roshi",
+ "source": "Unit/Guardian/Roshi/Roshi.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "Roshi",
+    "attackValue": "120000",
+    "attackRangeX": "63",
+    "attackRangeY": "78",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Roshi_Idle_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Idle_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Idle_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Idle_004"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Idle_005"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Roshi_Walk_01"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Walk_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Walk_03"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Walk_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Walk_05"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Walk_06"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "32"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Hurt_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Hurt_02"
+    }
+   ]
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Roshi_AirHurt_001"
+    }
+   ]
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Roshi_KnockDown_001"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_KnockDown_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_KnockDown_003"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "60"
+    }
+   ]
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Roshi_Float_001"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Float_002"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Float_003"
+    }
+   ]
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Roshi_KnockDown_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_KnockDown_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_KnockDown_003"
+    }
+   ]
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "nAttack",
+    "attackValue": "460",
+    "attackRangeX": "16",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Roshi_NAttack_001"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Roshi/Roshi_combo.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_NAttack_002"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_NAttack_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_NAttack_004"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "l_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    }
+   ]
+  },
+  {
+   "name": "skill01",
+   "data": {
+    "attackType": "cBuff",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "5",
+    "cd": "1"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setInvincible"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill01_001"
+    },
+    {
+     "kind": "event",
+     "type": "setOugis",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill01_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill01_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill01_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill01_004"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill01_005"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill01_006"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill01_007"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill01_008"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setBuff",
+     "value": "17"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "addHP"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "reInvincible"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill01_009"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    }
+   ]
+  },
+  {
+   "name": "skill02",
+   "data": {
+    "attackType": "cAttack",
+    "attackValue": "2560",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "10"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill02_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill02_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill02_003"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/weishoupao.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill02_004"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill02_005"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill02_006"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill02_001"
+    }
+   ]
+  },
+  {
+   "name": "skill03",
+   "data": {
+    "attackType": "cAttack",
+    "attackValue": "660",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "10"
+   },
+   "steps": []
+  },
+  {
+   "name": "skill04",
+   "data": {
+    "attackType": "cAttack",
+    "attackValue": "660",
+    "attackRangeX": "32",
+    "attackRangeY": "48",
+    "cd": "10"
+   },
+   "steps": []
+  },
+  {
+   "name": "skill05",
+   "data": {
+    "attackType": "cAttack",
+    "attackValue": "660",
+    "attackRangeX": "32",
+    "attackRangeY": "48",
+    "cd": "10"
+   },
+   "steps": []
+  },
+  {
+   "name": "skill06",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill07",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill08",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill09",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill10",
+   "data": {
+    "attackType": "Walk",
+    "attackValue": "660",
+    "attackRangeX": "16",
+    "attackRangeY": "32",
+    "cd": "10"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill10_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill10_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill10_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill10_004"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill10_005"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill10_006"
+    }
+   ]
+  },
+  {
+   "name": "skill11",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "200",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "15"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill11_001"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Roshi/Roshi_combo2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "20"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill11_002"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "8"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill11_003"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "l_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill11_004"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "20"
+    }
+   ]
+  },
+  {
+   "name": "skill12",
+   "data": {
+    "attackType": "idle",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill12_001"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill12_002"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Roshi_Skill12_003"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    }
+   ]
+  }
+ ]
+}

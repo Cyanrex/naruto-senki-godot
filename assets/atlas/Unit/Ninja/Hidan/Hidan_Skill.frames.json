@@ -1,0 +1,1 @@
+{"source": "Unit/Ninja/Hidan/Hidan_Skill.plist", "texture": "Hidan_Skill.pvr.ccz", "atlas": [1024, 256], "frames": {"Wave_Move_01": [2, 2, 152, 151], "Wave_Move_02": [156, 2, 80, 118], "Wave_Move_03": [238, 2, 74, 79], "CircleMark_Move_01": [314, 2, 81, 32], "CircleMark_Move_02": [397, 2, 81, 32], "CircleMark_Move_03": [480, 2, 81, 32], "CircleMark_Move_04": [563, 2, 81, 32]}}

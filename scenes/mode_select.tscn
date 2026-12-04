@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cro81kgu3d6em"]
+
+[ext_resource type="Script" path="res://scripts/ui/mode_select.gd" id="1_mode"]
+
+[node name="ModeSelect" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_mode")

@@ -1,0 +1,37 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://d3tgde3jo2h3g"]
+
+[ext_resource type="Texture2D" uid="uid://dhregbgkle0oc" path="res://assets/atlas/Unit/Ninja/Tenten/Tenten_Skill.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("1")
+region = Rect2(3478, 2, 27, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2"]
+atlas = ExtResource("1")
+region = Rect2(3478, 2, 27, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3"]
+atlas = ExtResource("1")
+region = Rect2(3447, 2, 29, 29)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3")
+}],
+"loop": 0,
+"name": &"nAttack",
+"speed": 10.0
+}]

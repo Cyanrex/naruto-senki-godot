@@ -1,0 +1,909 @@
+{
+ "id": "Kakashi",
+ "source": "Unit/Ninja/Kakashi/Kakashi.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "Kakashi",
+    "attackValue": "5500",
+    "attackRangeX": "29",
+    "attackRangeY": "75",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Idle_01"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Walk_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Walk_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Walk_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Walk_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Walk_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Walk_06"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "32"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Hurt_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Hurt_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kakashi/kakashi_hurt.ogg"
+    }
+   ]
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kakashi_AirHurt_01"
+    }
+   ]
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kakashi_KnockDown_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_KnockDown_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "60"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_KnockDown_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_KnockDown_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_KnockDown_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_KnockDown_06"
+    }
+   ]
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Float_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Float_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Float_03"
+    }
+   ]
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kakashi_KnockDown_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_KnockDown_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kakashi/kakashi_dead.ogg"
+    }
+   ]
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "nAttack",
+    "attackValue": "60",
+    "attackRangeX": "16",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kakashi_NAttack_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_NAttack_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_NAttack_03"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_NAttack_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_NAttack_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_NAttack_06"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "8"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_NAttack_07"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_NAttack_08"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kakashi/kakashi_combo.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_NAttack_09"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "16"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_NAttack_10"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo3.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "l_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_NAttack_11"
+    }
+   ]
+  },
+  {
+   "name": "skill01",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "1260",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "10",
+    "combatPoint": "2240"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill01_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill01_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kakashi/kakashi_skill1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill10_04"
+    },
+    {
+     "kind": "event",
+     "type": "setCharge",
+     "value": "200"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill01_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill01_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill01_06"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "f_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "20"
+    }
+   ]
+  },
+  {
+   "name": "skill02",
+   "data": {
+    "attackType": "Summon",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "15",
+    "combatPoint": "2460"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill01_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill01_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kakashi/kakashi_skill2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill04_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill04_02"
+    },
+    {
+     "kind": "event",
+     "type": "setMon",
+     "value": "Paku"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    }
+   ]
+  },
+  {
+   "name": "skill03",
+   "data": {
+    "attackType": "cBuff",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "30",
+    "cd": "40",
+    "combatPoint": "0"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kakashi/kakashi_skill3.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill03_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill03_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSkillEffect",
+     "value": "sharingan2"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill03_03"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/srg2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "30"
+    },
+    {
+     "kind": "event",
+     "type": "setBuff",
+     "value": "17"
+    }
+   ]
+  },
+  {
+   "name": "skill04",
+   "data": {
+    "attackType": "Summon",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "1",
+    "combatPoint": "3480"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kakashi/kakashi_skill4.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill02_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill02_04"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setInvincible"
+    },
+    {
+     "kind": "event",
+     "type": "setClone",
+     "value": "5"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "70"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "reInvincible"
+    }
+   ]
+  },
+  {
+   "name": "skill05",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "660",
+    "attackRangeX": "32",
+    "attackRangeY": "48",
+    "cd": "1",
+    "combatPoint": "9440"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kakashi/kakashi_skill5_1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill05_001"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setInvincible"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kakashi/leiqie.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill05_002"
+    },
+    {
+     "kind": "event",
+     "type": "setOugis",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill05_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill05_004"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kakashi/kakashi_skill2_1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setCharge",
+     "value": "192"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill05_005"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kakashi/leiqie.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill05_007"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill05_006"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "f_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill05_008"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill04_014"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kakashi/kakashi_skill5_4.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill05_012"
+    },
+    {
+     "kind": "event",
+     "type": "setChargeB",
+     "value": "48"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill05_013"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kakashi/kakashi_skill5_3.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill05_014"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill05_015"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill05_016"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill05_017"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill05_018"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill05_019"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill05_020"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill05_021"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill05_022"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill05_023"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kakashi/leiqie.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setMon",
+     "value": "ThunderWave"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill05_024"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill05_025"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill05_026"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill05_027"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill05_028"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill02_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill05_00"
+    },
+    {
+     "kind": "event",
+     "type": "setSkillEffect",
+     "value": "sharingan3"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kakashi/kakashi_skill5_5.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setMon",
+     "value": "Shenwei"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "130"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "reInvincible"
+    }
+   ]
+  },
+  {
+   "name": "skill06",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill07",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill08",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill09",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill10",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "560",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "10"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kakashi/leiqie2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill10_00"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill10_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill10_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill10_03"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kakashi/kakashi_skill10.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill10_04"
+    },
+    {
+     "kind": "event",
+     "type": "setChargeB",
+     "value": "192"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kakashi/leiqie.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill10_06"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "o_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill10_07"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "o_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill10_08"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "o_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill10_09"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "o_hit"
+    }
+   ]
+  },
+  {
+   "name": "skill11",
+   "data": {
+    "attackType": "Summon",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "15"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Kakashi/kakashi_skill11.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill11_01"
+    },
+    {
+     "kind": "event",
+     "type": "setSkillEffect",
+     "value": "smk"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "20"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill11_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill11_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill11_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Skill11_01"
+    },
+    {
+     "kind": "event",
+     "type": "setMon",
+     "value": "Dogs"
+    }
+   ]
+  },
+  {
+   "name": "skill12",
+   "data": {
+    "attackType": "Idle",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Idle_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Idle_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Idle_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kakashi_Idle_05"
+    }
+   ]
+  }
+ ]
+}

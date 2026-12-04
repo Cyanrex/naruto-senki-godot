@@ -1,0 +1,829 @@
+{
+ "id": "Karin",
+ "source": "Unit/Ninja/Karin/Karin.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "Karin",
+    "attackValue": "5500",
+    "attackRangeX": "34",
+    "attackRangeY": "74",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Karin_Idle_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Idle_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Idle_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Idle_04"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Karin_Walk_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Walk_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Walk_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Walk_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Walk_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Walk_06"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "32"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Hurt_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Hurt_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Karin/Karin_hurt.ogg"
+    }
+   ]
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Karin_AirHurt_01"
+    }
+   ]
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Karin_KnockDown_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_KnockDown_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "60"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_KnockDown_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_KnockDown_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_KnockDown_05"
+    }
+   ]
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Karin_Float_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Float_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Float_03"
+    }
+   ]
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Karin_KnockDown_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_KnockDown_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Karin/Karin_dead.ogg"
+    }
+   ]
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "nAttack",
+    "attackValue": "80",
+    "attackRangeX": "16",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Karin_NAttack_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_NAttack_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_NAttack_03"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_NAttack_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_NAttack_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_NAttack_06"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_NAttack_07"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "8"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_NAttack_08"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_NAttack_09"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_NAttack_10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_NAttack_11"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Karin/Karin_combo.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "16"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_NAttack_12"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "l_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo3.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_NAttack_13"
+    }
+   ]
+  },
+  {
+   "name": "skill01",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "560",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "10",
+    "combatPoint": "1120"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Karin/Karin_skill1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill01_02"
+    },
+    {
+     "kind": "event",
+     "type": "setChargeB",
+     "value": "196"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill01_03"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill01_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill01_06"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill01_07"
+    }
+   ]
+  },
+  {
+   "name": "skill02",
+   "data": {
+    "attackType": "cAttack",
+    "attackValue": "760",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "15",
+    "combatPoint": "1520"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill02_01"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Karin/Karin_skill2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill02_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill02_04"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/thunder_effect.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill02_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill02_06"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill02_07"
+    }
+   ]
+  },
+  {
+   "name": "skill03",
+   "data": {
+    "attackType": "cAttack",
+    "attackValue": "660",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "25",
+    "combatPoint": "2640"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Karin/Karin_skill3.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill03_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setCharge",
+     "value": "280"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill03_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill03_03"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "o_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/damage_o.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill03_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill03_06"
+    },
+    {
+     "kind": "event",
+     "type": "setCharge",
+     "value": "280"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill03_07"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill03_08"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill03_08_1"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill03_09"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "8"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill03_09_1"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill03_10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill03_14"
+    }
+   ]
+  },
+  {
+   "name": "skill04",
+   "data": {
+    "attackType": "GroupHeal",
+    "attackValue": "250",
+    "attackRangeX": "48",
+    "attackRangeY": "6",
+    "cd": "1",
+    "combatPoint": "0"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill04_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "20"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill04_03"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Karin/Karin_skill4.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill04_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill04_06"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill04_07"
+    },
+    {
+     "kind": "event",
+     "type": "setBuff",
+     "value": "600"
+    }
+   ]
+  },
+  {
+   "name": "skill05",
+   "data": {
+    "attackType": "cAttack",
+    "attackValue": "1160",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "1",
+    "combatPoint": "9080"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill05_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setOugis",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill05_01"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setInvincible"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill05_02"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "o_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_o.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill05_03"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Karin/Karin_skill5_1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ab_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill05_04"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ab_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill05_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill05_06"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Karin/Karin_skill5_2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_o.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill05_07"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill05_08"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill05_09"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill05_10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill05_11"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill05_12"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill05_13"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill05_14"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Karin/Karin_skill5_3.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill05_15"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill05_16"
+    },
+    {
+     "kind": "event",
+     "type": "setTrap",
+     "value": "Kusuri"
+    },
+    {
+     "kind": "frame",
+     "frame": "Karin_Skill05_17"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "50"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "reInvincible"
+    }
+   ]
+  },
+  {
+   "name": "skill06",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill07",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill08",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill09",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill10",
+   "data": {},
+   "steps": []
+  }
+ ]
+}

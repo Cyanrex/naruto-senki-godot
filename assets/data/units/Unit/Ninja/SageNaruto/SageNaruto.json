@@ -1,0 +1,1016 @@
+{
+ "id": "SageNaruto",
+ "source": "Unit/Ninja/SageNaruto/SageNaruto.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "SageSageNaruto",
+    "attackValue": "8000",
+    "attackRangeX": "63",
+    "attackRangeY": "78",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Idle_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Idle_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Idle_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Idle_004"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Walk_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Walk_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Walk_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Walk_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Walk_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Walk_06"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "32"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Hurt_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Hurt_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Naruto/naruto_hurt.ogg"
+    }
+   ]
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_AirHurt_01"
+    }
+   ]
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_KnockDown_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_KnockDown_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_KnockDown_03"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "60"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_KnockDown_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_KnockDown_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_KnockDown_06"
+    }
+   ]
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Float_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Float_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Float_03"
+    }
+   ]
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_KnockDown_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_KnockDown_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_KnockDown_03"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Naruto/naruto_dead.ogg"
+    }
+   ]
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "nAttack",
+    "attackValue": "120",
+    "attackRangeX": "16",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_NAttack_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_NAttack_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_NAttack_03"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_NAttack_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_NAttack_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_NAttack_06"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_NAttack_07"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo2.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_NAttack_08"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "16"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_NAttack_09"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_NAttack_10"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_NAttack_11"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Naruto/naruto_combo.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo3.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "l_hit"
+    }
+   ]
+  },
+  {
+   "name": "skill01",
+   "data": {
+    "attackType": "cAttack",
+    "attackValue": "760",
+    "attackRangeX": "16",
+    "attackRangeY": "48",
+    "cd": "10",
+    "combatPoint": "1520"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill01_01"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/rasen.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/SageNaruto/xianfa.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill01_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill01_04"
+    },
+    {
+     "kind": "event",
+     "type": "setCharge",
+     "value": "280"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill01_05"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/SageNaruto/SageNaruto_skill1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_rasen.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill01_06"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_rasen.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill01_07"
+    }
+   ]
+  },
+  {
+   "name": "skill02",
+   "data": {
+    "attackType": "Summon",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "15",
+    "cd": "15",
+    "combatPoint": "0"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Naruto/naruto_skill2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill02_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill02_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill02_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill02_07"
+    },
+    {
+     "kind": "event",
+     "type": "setClone",
+     "value": "10"
+    }
+   ]
+  },
+  {
+   "name": "skill03",
+   "data": {
+    "attackType": "Summon",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "25",
+    "combatPoint": "2760"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill03_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/SageNaruto/xianfa.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill03_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill03_05"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/SageNaruto/SageNaruto_skill3_1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill03_06"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill03_10"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/SageNaruto/SageNaruto_skill3.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setSkillEffect",
+     "value": "smk"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill03_12"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "findTarget"
+    },
+    {
+     "kind": "event",
+     "type": "setMon",
+     "value": "FutonSRK"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill03_13"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill03_14"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    }
+   ]
+  },
+  {
+   "name": "skill04",
+   "data": {
+    "attackType": "cAttack",
+    "attackValue": "460",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "1",
+    "combatPoint": "3680"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill04_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill04_004"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill04_005"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill04_006"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "o_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_o.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill04_008"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill04_009"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/poof.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill04_010"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "f_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_o.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill04_011"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill04_012"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill04_013"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/poof.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill04_014"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill04_015"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_o.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill04_016"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill04_017"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill04_018"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setInvincible"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill04_019"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/SageNaruto/SageNaruto_skill5.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill04_020"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill04_021"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill04_023"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill04_024"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill04_025"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill04_026"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill04_027"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/poof.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill04_028"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill04_029"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "reInvincible"
+    }
+   ]
+  },
+  {
+   "name": "skill05",
+   "data": {
+    "attackType": "cBuff",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "9",
+    "cd": "1",
+    "combatPoint": "10000"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill05_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill05_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill05_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill05_004"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill05_005"
+    },
+    {
+     "kind": "event",
+     "type": "setOugis",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill05_006"
+    },
+    {
+     "kind": "event",
+     "type": "setBuff",
+     "value": "17"
+    }
+   ]
+  },
+  {
+   "name": "skill06",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill07",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill08",
+   "data": {
+    "attackType": "KnockDown",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setInvincible"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill05_004"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill05_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill05_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill08_001"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Naruto/naruto_skill8.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill08_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill08_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill08_004"
+    },
+    {
+     "kind": "event",
+     "type": "setTransform",
+     "value": "40"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "reInvincible"
+    }
+   ]
+  },
+  {
+   "name": "skill09",
+   "data": {
+    "attackType": "Idle",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill10_001"
+    }
+   ]
+  },
+  {
+   "name": "skill10",
+   "data": {
+    "attackType": "cAttack",
+    "attackValue": "660",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "10"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill10_01"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/rasen.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill10_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill10_04"
+    },
+    {
+     "kind": "event",
+     "type": "setCharge",
+     "value": "280"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill10_05"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Naruto/naruto_skill1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill10_06"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_rasen.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill10_07"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_rasen.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill10_08"
+    }
+   ]
+  },
+  {
+   "name": "skill11",
+   "data": {
+    "attackType": "Walk",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill11_001"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill11_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill11_003"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill11_004"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill11_005"
+    },
+    {
+     "kind": "event",
+     "type": "setShadow",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill11_006"
+    }
+   ]
+  },
+  {
+   "name": "skill12",
+   "data": {
+    "attackType": "Summon",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "1"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill12_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill12_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill12_004"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/weishoupao.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "SageNaruto_Skill12_006"
+    },
+    {
+     "kind": "event",
+     "type": "setMon",
+     "value": "Bikyu"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "30"
+    }
+   ]
+  }
+ ]
+}

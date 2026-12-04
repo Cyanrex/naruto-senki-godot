@@ -1,0 +1,159 @@
+{
+ "id": "Kaiten",
+ "source": "Unit/Mon/Kaiten.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "Kaiten",
+    "attackValue": "0",
+    "attackRangeX": "51",
+    "attackRangeY": "11",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kaiten_Move_01"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kaiten_Move_01"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kaiten_Move_01"
+    }
+   ]
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "760",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Kaiten_Move_01"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kaiten_Move_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kaiten_Move_03"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kaiten_Move_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kaiten_Move_05"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kaiten_Move_06"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kaiten_Move_07"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ac_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDSound",
+     "value": "Audio/Effect/damage_i.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kaiten_Move_08"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kaiten_Move_09"
+    },
+    {
+     "kind": "frame",
+     "frame": "Kaiten_Move_10"
+    },
+    {
+     "kind": "event",
+     "type": "setDetonation",
+     "value": "0"
+    }
+   ]
+  }
+ ]
+}

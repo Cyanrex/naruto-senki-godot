@@ -1,0 +1,99 @@
+{
+ "id": "Amaterasu",
+ "source": "Unit/Projectile/Amaterasu.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "Amaterasu",
+    "attackValue": "0",
+    "attackRangeX": "57",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Amaterasu_Move_01"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Amaterasu_Move_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Amaterasu_Move_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Amaterasu_Move_06"
+    }
+   ]
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "60",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Amaterasu_Move_01"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "a_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Amaterasu_Move_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Amaterasu_Move_03"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "a_hit"
+    }
+   ]
+  }
+ ]
+}

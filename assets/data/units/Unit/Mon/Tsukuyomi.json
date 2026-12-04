@@ -1,0 +1,103 @@
+{
+ "id": "Tsukuyomi",
+ "source": "Unit/Mon/Tsukuyomi.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "Tsukuyomi",
+    "attackValue": "0",
+    "attackRangeX": "51",
+    "attackRangeY": "11",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Tsukuyomi_Move_000"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Tsukuyomi_Move_000"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "660",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "findTarget"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setTransport"
+    },
+    {
+     "kind": "frame",
+     "frame": "Tsukuyomi_Move_000"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "ct_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setMon",
+     "value": "FakeItachi"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "290"
+    },
+    {
+     "kind": "event",
+     "type": "setDetonation",
+     "value": "0"
+    }
+   ]
+  }
+ ]
+}

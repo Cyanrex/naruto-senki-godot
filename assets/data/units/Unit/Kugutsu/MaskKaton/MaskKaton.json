@@ -1,0 +1,249 @@
+{
+ "id": "MaskKaton",
+ "source": "Unit/Kugutsu/MaskKaton/MaskKaton.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "MaskKaton",
+    "attackValue": "20000",
+    "attackRangeX": "66",
+    "attackRangeY": "80",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "MaskKaton_Idle_001"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "MaskKaton_Walk_001"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "MaskKaton_Walk_002"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "MaskKaton_Walk_003"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "32"
+    },
+    {
+     "kind": "frame",
+     "frame": "MaskKaton_Idle_001"
+    }
+   ]
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "MaskKaton_Idle_001"
+    }
+   ]
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "MaskKaton_Idle_001"
+    }
+   ]
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "MaskKaton_Idle_001"
+    }
+   ]
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "MaskKaton_Idle_001"
+    }
+   ]
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "100",
+    "attackRangeX": "16",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "MaskKaton_Walk_001"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "MaskKaton_Walk_002"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "a_hit"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "MaskKaton_Walk_003"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    }
+   ]
+  },
+  {
+   "name": "skill01",
+   "data": {
+    "attackType": "cAttack",
+    "attackValue": "1160",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "10"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "MaskKaton_Move_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "MaskKaton_Move_002"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/goukakyu.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "MaskKaton_Move_003"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "a_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "MaskKaton_Move_004"
+    },
+    {
+     "kind": "frame",
+     "frame": "MaskKaton_Move_005"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "a_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "MaskKaton_Move_006"
+    }
+   ]
+  },
+  {
+   "name": "skill02",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "560",
+    "attackRangeX": "32",
+    "attackRangeY": "32",
+    "cd": "0"
+   },
+   "steps": []
+  },
+  {
+   "name": "skill03",
+   "data": {
+    "attackType": "cAttack",
+    "attackValue": "300",
+    "attackRangeX": "32",
+    "attackRangeY": "48",
+    "cd": "1"
+   },
+   "steps": []
+  },
+  {
+   "name": "skill04",
+   "data": {
+    "attackType": "oAttack",
+    "attackValue": "660",
+    "attackRangeX": "64",
+    "attackRangeY": "32",
+    "cd": "1"
+   },
+   "steps": []
+  },
+  {
+   "name": "skill05",
+   "data": {
+    "attackType": "oAttack",
+    "attackValue": "660",
+    "attackRangeX": "64",
+    "attackRangeY": "32",
+    "cd": "1"
+   },
+   "steps": []
+  }
+ ]
+}

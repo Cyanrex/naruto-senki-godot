@@ -1,0 +1,767 @@
+{
+ "id": "Gaara",
+ "source": "Unit/Ninja/Gaara/Gaara.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "Gaara",
+    "attackValue": "5000",
+    "attackRangeX": "29",
+    "attackRangeY": "74",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Gaara_Idle_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Idle_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Idle_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Idle_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Idle_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Idle_06"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Gaara_Walk_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Walk_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Walk_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Walk_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Walk_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Walk_06"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "32"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Hurt_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Hurt_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Gaara/Gaara_hurt.ogg"
+    }
+   ]
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Gaara_AirHurt_01"
+    }
+   ]
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Gaara_KnockDown_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_KnockDown_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "60"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_KnockDown_03"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "30"
+    }
+   ]
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Gaara_Float_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Float_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Float_03"
+    }
+   ]
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Gaara_KnockDown_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_KnockDown_02"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Gaara/Gaara_dead.ogg"
+    }
+   ]
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "nAttack",
+    "attackValue": "60",
+    "attackRangeX": "16",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Gaara_NAttack_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_NAttack_02"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_NAttack_03"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/combo1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_NAttack_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_NAttack_05"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_NAttack_06"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "8"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_NAttack_07"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_NAttack_08"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_NAttack_09"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Gaara/Gaara_combo.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "n_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_NAttack_10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_NAttack_11"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_NAttack_12"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_NAttack_13"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "l_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_NAttack_14"
+    }
+   ]
+  },
+  {
+   "name": "skill01",
+   "data": {
+    "attackType": "cAttack",
+    "attackValue": "460",
+    "attackRangeX": "0",
+    "attackRangeY": "48",
+    "cd": "10",
+    "combatPoint": "1380"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill01_01"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Gaara/Gaara_skill0.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setMove",
+     "value": "8"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill01_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill01_03"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Gaara/Gaara_skill0_1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill01_04"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill01_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill01_06"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill01_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill01_04"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "c_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill01_03"
+    }
+   ]
+  },
+  {
+   "name": "skill02",
+   "data": {
+    "attackType": "summon",
+    "attackValue": "0",
+    "attackRangeX": "16",
+    "attackRangeY": "32",
+    "cd": "15",
+    "combatPoint": "1560"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill03_01"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Gaara/Gaara_skill2.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill03_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill03_03"
+    },
+    {
+     "kind": "event",
+     "type": "setMon",
+     "value": "SandHand"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill03_04"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    }
+   ]
+  },
+  {
+   "name": "skill03",
+   "data": {
+    "attackType": "Summon",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "25",
+    "combatPoint": "1980"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill02_001"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Gaara/Gaara_skill3.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setMon",
+     "value": "SandBall"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill02_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill02_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill02_004"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill02_005"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill02_006"
+    }
+   ]
+  },
+  {
+   "name": "skill04",
+   "data": {
+    "attackType": "Summon",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "1",
+    "combatPoint": "3300"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill06_01"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill06_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill06_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill06_04"
+    },
+    {
+     "kind": "event",
+     "type": "setMon",
+     "value": "Sabaku"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill06_05"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Gaara/Gaara_skill5.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill06_06"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill06_07"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill06_08"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill06_09"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill06_10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill06_08"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill06_09"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill06_10"
+    }
+   ]
+  },
+  {
+   "name": "skill05",
+   "data": {
+    "attackType": "cBuff",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "12",
+    "cd": "1",
+    "combatPoint": "8000"
+   },
+   "steps": [
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Effect/ougis.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill06_06"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "setInvincible"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill06_07"
+    },
+    {
+     "kind": "event",
+     "type": "setOugis",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill06_08"
+    },
+    {
+     "kind": "event",
+     "type": "setSkillEffect",
+     "value": "smk"
+    },
+    {
+     "kind": "event",
+     "type": "setBuff",
+     "value": "17"
+    },
+    {
+     "kind": "event",
+     "type": "setCommand",
+     "value": "reInvincible"
+    }
+   ]
+  },
+  {
+   "name": "skill06",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill07",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill08",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill09",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "skill10",
+   "data": {
+    "attackType": "Idle",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "10"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill10_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill10_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill10_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill10_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill10_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill10_06"
+    }
+   ]
+  },
+  {
+   "name": "skill11",
+   "data": {
+    "attackType": "Walk",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "10"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill10_01"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill10_02"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill10_03"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill10_04"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill10_05"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill10_06"
+    }
+   ]
+  },
+  {
+   "name": "skill12",
+   "data": {
+    "attackType": "Summon",
+    "attackValue": "0",
+    "attackRangeX": "0",
+    "attackRangeY": "0",
+    "cd": "10"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill12_001"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Gaara/Gaara_skill1.ogg"
+    },
+    {
+     "kind": "event",
+     "type": "setMon",
+     "value": "SandWave"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill12_002"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill12_003"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill12_004"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill12_005"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "10"
+    },
+    {
+     "kind": "frame",
+     "frame": "Gaara_Skill12_006"
+    }
+   ]
+  }
+ ]
+}

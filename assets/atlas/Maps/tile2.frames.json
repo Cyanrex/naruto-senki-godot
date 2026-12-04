@@ -1,0 +1,1 @@
+{"source": "Maps/tile2.plist", "texture": "tile2.png", "atlas": [2048, 512], "frames": {"bg": [2, 2, 576, 256], "line": [580, 2, 94, 227], "zhu": [676, 2, 165, 224], "zhu2": [843, 2, 240, 197]}}

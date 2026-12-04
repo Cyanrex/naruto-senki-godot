@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "HiraishinKunai"
+source = "Unit/Projectile/HiraishinKunai.xml"
+actions = Array[Dictionary]([{"name": "Idle", "data": {"attackType": "HiraishinKunai", "attackValue": "0", "attackRangeX": "49", "attackRangeY": "47", "cd": "0"}, "steps": [{"kind": "frame", "frame": "HiraishinKunai_Move_01"}, {"kind": "frame", "frame": "HiraishinKunai_Move_02"}, {"kind": "frame", "frame": "HiraishinKunai_Move_03"}]}, {"name": "Walk", "data": {}, "steps": []}, {"name": "Hurt", "data": {}, "steps": []}, {"name": "AirHurt", "data": {}, "steps": []}, {"name": "KnockDown", "data": {}, "steps": []}, {"name": "Float", "data": {}, "steps": []}, {"name": "Dead", "data": {}, "steps": []}, {"name": "nAttack", "data": {"attackType": "aAttack", "attackValue": "240", "attackRangeX": "32", "attackRangeY": "0", "cd": "0"}, "steps": [{"kind": "frame", "frame": "HiraishinKunai_Move_01"}, {"kind": "event", "type": "setAttackBox", "value": "bl_hit"}, {"kind": "event", "type": "setDelay", "value": "10"}, {"kind": "frame", "frame": "HiraishinKunai_Move_02"}, {"kind": "event", "type": "setAttackBox", "value": "bl_hit"}, {"kind": "event", "type": "setDelay", "value": "10"}, {"kind": "frame", "frame": "HiraishinKunai_Move_01"}, {"kind": "event", "type": "setAttackBox", "value": "bl_hit"}, {"kind": "event", "type": "setDelay", "value": "10"}, {"kind": "frame", "frame": "HiraishinKunai_Move_02"}, {"kind": "event", "type": "setAttackBox", "value": "bl_hit"}, {"kind": "event", "type": "setDelay", "value": "10"}, {"kind": "frame", "frame": "HiraishinKunai_Move_03"}, {"kind": "event", "type": "setAttackBox", "value": "bl_hit"}, {"kind": "frame", "frame": "HiraishinKunai_Move_04"}, {"kind": "event", "type": "setAttackBox", "value": "bl_hit"}]}])

@@ -1,0 +1,118 @@
+{
+ "id": "SansyoBlue",
+ "source": "Unit/Mon/SansyoBlue.xml",
+ "actions": [
+  {
+   "name": "Idle",
+   "data": {
+    "attackType": "SansyoBlue",
+    "attackValue": "0",
+    "attackRangeX": "51",
+    "attackRangeY": "11",
+    "cd": "224"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "SansyoBlue_Move_001"
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "SansyoBlue_Move_001"
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "AirHurt",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "KnockDown",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Float",
+   "data": {},
+   "steps": []
+  },
+  {
+   "name": "Dead",
+   "data": {},
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "SansyoBlue_Move_001"
+    }
+   ]
+  },
+  {
+   "name": "nAttack",
+   "data": {
+    "attackType": "aAttack",
+    "attackValue": "4000",
+    "attackRangeX": "32",
+    "attackRangeY": "48",
+    "cd": "0"
+   },
+   "steps": [
+    {
+     "kind": "frame",
+     "frame": "SansyoBlue_Move_001"
+    },
+    {
+     "kind": "frame",
+     "frame": "SansyoBlue_Move_002"
+    },
+    {
+     "kind": "frame",
+     "frame": "SansyoBlue_Move_003"
+    },
+    {
+     "kind": "frame",
+     "frame": "SansyoBlue_Move_004"
+    },
+    {
+     "kind": "event",
+     "type": "setSound",
+     "value": "Audio/Orochimaru/Orochimaru_skill5_1.ogg"
+    },
+    {
+     "kind": "frame",
+     "frame": "SansyoBlue_Move_005"
+    },
+    {
+     "kind": "event",
+     "type": "setAttackBox",
+     "value": "b_hit"
+    },
+    {
+     "kind": "frame",
+     "frame": "SansyoBlue_Move_006"
+    },
+    {
+     "kind": "event",
+     "type": "setDelay",
+     "value": "300"
+    },
+    {
+     "kind": "event",
+     "type": "setDetonation",
+     "value": "0"
+    }
+   ]
+  }
+ ]
+}

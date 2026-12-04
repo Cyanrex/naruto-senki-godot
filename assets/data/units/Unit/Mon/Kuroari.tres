@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "Kuroari"
+source = "Unit/Mon/Kuroari.xml"
+actions = Array[Dictionary]([{"name": "Idle", "data": {"attackType": "Tiger", "attackValue": "0", "attackRangeX": "29", "attackRangeY": "15", "cd": "320"}, "steps": [{"kind": "frame", "frame": "Kuroari_Move_01"}]}, {"name": "Walk", "data": {}, "steps": [{"kind": "frame", "frame": "Kuroari_Move_01"}]}, {"name": "Hurt", "data": {}, "steps": []}, {"name": "AirHurt", "data": {}, "steps": []}, {"name": "KnockDown", "data": {}, "steps": []}, {"name": "Float", "data": {}, "steps": []}, {"name": "Dead", "data": {}, "steps": []}, {"name": "nAttack", "data": {"attackType": "aAttack", "attackValue": "2060", "attackRangeX": "0", "attackRangeY": "48", "cd": "0"}, "steps": [{"kind": "frame", "frame": "Kuroari_Move_02"}, {"kind": "frame", "frame": "Kuroari_Move_03"}, {"kind": "event", "type": "setDelay", "value": "10"}, {"kind": "event", "type": "setSound", "value": "Audio/Effect/kuroari.ogg"}, {"kind": "event", "type": "setAttackBox", "value": "ct_hit"}, {"kind": "frame", "frame": "Kuroari_Move_04"}, {"kind": "event", "type": "setDelay", "value": "310"}, {"kind": "event", "type": "setDetonation", "value": "0"}]}])

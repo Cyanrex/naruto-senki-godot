@@ -146,10 +146,8 @@ func _avatar_hero() -> String:
 
 func _add_bg(_design_w: float) -> void:
 	var cfg := get_node_or_null("/root/GameConfig")
-	var gear := true
-	if cfg != null:
-		gear = bool(GameModes.get_mode(str(cfg.mode)).get("gear", true))
-	var path := BG_GEAR if gear else BG_NOGEAR
+	var is_hc: bool = cfg != null and bool(cfg.is_hardcore())
+	var path := BG_NOGEAR if is_hc else BG_GEAR
 	_root.add_child(_full_rect(Color("#16324f")))
 	if ResourceLoader.exists(path):
 		var tex := TextureRect.new()

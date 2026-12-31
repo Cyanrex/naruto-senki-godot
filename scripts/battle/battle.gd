@@ -22,13 +22,9 @@ const UNIT_SCENE := "res://scenes/battle_unit.tscn"
 const FROG_KONOHA := "KotetsuFrog"
 const FROG_AKATSUKI := "FemalePainFrog"
 const FROG_KONOHA_X := 13.0 * 32.0
-const HYPERCORE_FROG_INTERVAL := 7.5
+const HARDCORE_FROG_INTERVAL := 7.5
 const CUSTOM_SPAWN_KONOHA := Vector2(432.0, 240.0)
 const CUSTOM_SPAWN_AKATSUKI := Vector2(2608.0, 240.0)
-
-const FORMATION_ROWS := 6
-const FORMATION_ROW_GAP := 26.0
-const FORMATION_COL_GAP := 54.0
 
 const GUARDIAN_TRIGGER := 0.8
 const GUARDIAN_LEFT_X := 272.0
@@ -42,12 +38,6 @@ var _tower_total := {1: 0, 2: 0}
 var _map_size := Vector2(3072, 320)
 var _frog_timer := 0.0
 var _guardian_spawned := {1: false, 2: false}
-
-var char_hp_mult := 1.0
-var tower_hp_mult := 1.0
-var skill_cd_cut := 0.0
-var guardians_per_tower := false
-var _tower_guardians: Dictionary = {}
 
 var directors_enabled := false
 var _directors := {}
@@ -68,14 +58,15 @@ var k_frog_name := FROG_KONOHA
 var a_frog_name := FROG_AKATSUKI
 var k_exp_bound := 25
 var a_exp_bound := 25
-var hardcore := true
+var difficulty := "normal"
+var hardcore := false
 var ougi2_enabled := true
 var cheats := 0
 
-var hypercore_mode := false
-var hypercore_no_cd := false
-var hypercore_zero_respawn := false
-var hypercore_speed := false
+var training_mode := false
+var training_no_cd := false
+var training_speed := false
+var training_dummy_attack := false
 
 func _ready() -> void:
 	_apply_config()
@@ -100,33 +91,83 @@ func _apply_config() -> void:
 		mode_id = str(cfg.mode)
 		if not GameModes.has(mode_id):
 			mode_id = "1v1"
+		difficulty = "hardcore" if bool(cfg.is_hardcore()) else "normal"
+	else:
+		difficulty = "normal"
 	_mode = GameModes.get_mode(mode_id)
-	hardcore = bool(_mode.get("hardcore", true))
+	training_mode = bool(_mode.get("training", false))
+	hardcore = (difficulty == "hardcore") and GameModes.has_difficulty(mode_id)
 	cheats = int(_mode.get("cheats", 0))
-	hypercore_mode = mode_id == "hardcore"
-	if hypercore_mode:
-		frog_interval = HYPERCORE_FROG_INTERVAL
+	if hardcore:
+		frog_interval = HARDCORE_FROG_INTERVAL
+		if mode_id in ["3v3", "4v4"]:
+			directors_enabled = true
+	if training_mode:
+		frog_enabled = false
+		directors_enabled = false
+		hardcore = false
+		training_no_cd = false
+		training_speed = false
+		training_dummy_attack = false
 	respawn_seconds = float(_mode.get("respawn_seconds", respawn_seconds))
 	ougi2_enabled = true
-	if mode_id == "all_vs_all":
-		char_hp_mult = 5.0
-		skill_cd_cut = 10.0
-		guardians_per_tower = true
-		directors_enabled = true
-		frog_enabled = false
-		cutin_enabled = false
 
-func set_hypercore_no_cd(on: bool) -> void:
-	hypercore_no_cd = on
+func set_training_no_cd(on: bool) -> void:
+	training_no_cd = on
 
-func set_hypercore_zero_respawn(on: bool) -> void:
-	hypercore_zero_respawn = on
-
-func set_hypercore_speed(on: bool) -> void:
-	hypercore_speed = on
+func set_training_speed(on: bool) -> void:
+	training_speed = on
 	for hero in _heroes:
 		if hero != null and is_instance_valid(hero):
-			hero.apply_hypercore_speed(on)
+			hero.apply_training_speed(on)
+
+func training_full_ckr() -> void:
+	if not is_instance_valid(player) or player.is_dead:
+		return
+	player.ckr = 45000
+	player.ckr2 = 50000
+
+func training_max_level() -> void:
+	if not is_instance_valid(player):
+		return
+	if player.level < BattleCharacter.MAX_LEVEL:
+		player.set_experience(2500.0)
+	if not player.is_dead:
+		player.set_hp(player.max_hp)
+
+func training_add_coin(amount := 3000) -> void:
+	if not is_instance_valid(player):
+		return
+	player.coin += amount
+	spawn_coin_display(player.global_position + Vector2(0, -player.body_h * 0.5), amount)
+
+func set_training_dummy_attack(on: bool) -> void:
+	training_dummy_attack = on
+	if is_instance_valid(enemy):
+		enemy.ai_enabled = on
+		if not on:
+			enemy._ai_walk_dir = Vector2.ZERO
+			if not enemy.is_dead and enemy.state == BattleCharacter.St.WALK:
+				enemy._play_loop(enemy.idle_action)
+
+func training_heal_reset() -> void:
+	for unit in [player, enemy]:
+		if not is_instance_valid(unit):
+			continue
+		if unit.is_dead:
+			unit._reborn_t = 0.0
+			unit._revive()
+		unit._clear_deheal()
+		unit._break_stick()
+		unit.catch_one = false
+		unit.set_hp(unit.max_hp)
+		unit._spawn_effect("hp_restore")
+	if is_instance_valid(enemy):
+		enemy.ai_enabled = training_dummy_attack
+		if not training_dummy_attack:
+			enemy._ai_walk_dir = Vector2.ZERO
+			if enemy.state == BattleCharacter.St.WALK:
+				enemy._play_loop(enemy.idle_action)
 
 func _process(delta: float) -> void:
 	_tick_camera_focus(delta)
@@ -436,6 +477,12 @@ func _build_squads(info: Dictionary) -> void:
 	var e_points := _spawn_points(info, _enemy_team)
 	var p_pos := _squad_positions(_player_team, p_points, p_names.size())
 	var e_pos := _squad_positions(_enemy_team, e_points, e_names.size())
+	if training_mode:
+		var mid_x := map_mid_x()
+		var mid_y := clampf(_map_size.y * 0.67, _map_size.y * 0.45 + 16.0, _map_size.y - 16.0)
+		var dir := 1.0 if _player_team == TEAM_KONOHA else -1.0
+		p_pos = [Vector2(mid_x - 80.0 * dir, mid_y)]
+		e_pos = [Vector2(mid_x + 80.0 * dir, mid_y)]
 
 	_configure_hero(player, p_names[0], _player_team, p_pos[0], true)
 	_configure_hero(enemy, e_names[0], _enemy_team, e_pos[0], false)
@@ -449,7 +496,7 @@ func _configure_hero(hero: BattleCharacter, unit_name: String, team: int, pos: V
 		return
 	hero.team = team
 	hero.is_player = is_controlled
-	hero.ai_enabled = not is_controlled
+	hero.ai_enabled = (not is_controlled) and (not training_mode or training_dummy_attack)
 	hero.load_unit(unit_name)
 	hero.reborn_enabled = true
 	hero.reborn_time = respawn_seconds
@@ -526,20 +573,6 @@ func _roster_for(team: int, count: int, used: Array) -> Array:
 			n = str(n)
 			configured.append(n if GameModes.HEROES.has(n) else "")
 
-	if bool(_mode.get("clone", false)):
-		var base: String = str(configured[0]) if not configured.is_empty() else ""
-		if base == "" or used.has(base):
-			base = _pick_unused(used)
-		if base != "":
-			used.append(base)
-		var clone_names: Array = []
-		for i in count:
-			clone_names.append(base)
-		return clone_names
-
-	if bool(_mode.get("all_heroes", false)):
-		return _all_heroes_team(configured, count)
-
 	var names: Array = []
 	for i in count:
 		var n := str(configured[i]) if i < configured.size() else ""
@@ -555,47 +588,10 @@ func _roster_for(team: int, count: int, used: Array) -> Array:
 				used.append(names[i])
 	return names
 
-func _all_heroes_team(configured: Array, count: int) -> Array:
-	var names: Array = []
-	for n in configured:
-		var hero := str(n)
-		if hero != "" and not names.has(hero):
-			names.append(hero)
-	var pool: Array = []
-	for h in GameModes.HEROES:
-		if not names.has(h):
-			pool.append(h)
-	pool.shuffle()
-	for h in pool:
-		if names.size() >= count:
-			break
-		names.append(h)
-	while names.size() < count:
-		names.append(GameModes.HEROES[randi() % GameModes.HEROES.size()])
-	names.resize(count)
-	return names
-
-func _squad_positions(team: int, points: Array, count: int) -> Array:
+func _squad_positions(_team: int, points: Array, count: int) -> Array:
 	var out: Array = []
-	if not bool(_mode.get("all_heroes", false)):
-		for i in count:
-			out.append(_point_at(points, i))
-		return out
-	var anchor := Vector2.ZERO
-	for p in points:
-		anchor += p
-	anchor /= float(maxi(1, points.size()))
-	var dir := 1.0 if team == TEAM_KONOHA else -1.0
-	var y_min := _map_size.y * 0.45 + 10.0
-	var y_max := _map_size.y - 10.0
 	for i in count:
-		var row := i % FORMATION_ROWS
-		@warning_ignore("integer_division")
-		var col := int(i / FORMATION_ROWS)
-		var y := anchor.y \
-			+ (float(row) - (FORMATION_ROWS - 1) * 0.5) * FORMATION_ROW_GAP
-		out.append(Vector2(anchor.x + dir * float(col) * FORMATION_COL_GAP,
-			clampf(y, y_min, y_max)))
+		out.append(_point_at(points, i))
 	return out
 
 func _pick_unused(used: Array) -> String:
@@ -663,7 +659,7 @@ func _spawn_tower(meta: Dictionary, team: int) -> BattleCharacter:
 		tower.sprite.sprite_frames = map_frames
 	tower._sync_sprite_offset()
 	tower.name = tower_name
-	tower.max_hp = int(float(CENTER_HP if is_center else TOWER_HP) * tower_hp_mult)
+	tower.max_hp = CENTER_HP if is_center else TOWER_HP
 	tower.hp = tower.max_hp
 	tower._set_facing(-1 if team == TEAM_AKATSUKI else 1)
 	tower._update_hp_bar()
@@ -733,39 +729,15 @@ func _on_tower_damaged(_hp: int, _max_hp: int, tower: BattleCharacter) -> void:
 		return
 	if tower._hp_bar != null:
 		tower._hp_bar.visible = true
-	if float(tower.hp) / maxf(1.0, float(tower.max_hp)) > GUARDIAN_TRIGGER:
+	if training_mode:
 		return
-	if guardians_per_tower:
-		if not _tower_guardians.has(tower.name):
-			_tower_guardians[tower.name] = true
-			_spawn_guardian_garrison(tower)
+	if float(tower.hp) / maxf(1.0, float(tower.max_hp)) > GUARDIAN_TRIGGER:
 		return
 	if hardcore and not _guardian_spawned.get(tower.team, false) and _is_center_tower(tower):
 		_spawn_guardian(tower.team)
 
 func _is_center_tower(tower: BattleCharacter) -> bool:
 	return tower.name.ends_with("Center")
-
-func _tower_rank(tower: BattleCharacter) -> int:
-	var ahead := 0
-	var tower_list: Array = _towers.get(tower.team, [])
-	for node in tower_list:
-		var t := node as BattleCharacter
-		if t == null or not is_instance_valid(t) or t == tower:
-			continue
-		var closer := false
-		if tower.team == TEAM_KONOHA:
-			closer = t.global_position.x > tower.global_position.x
-		else:
-			closer = t.global_position.x < tower.global_position.x
-		if closer:
-			ahead += 1
-	return ahead + 1
-
-func _spawn_guardian_garrison(tower: BattleCharacter) -> void:
-	var count := clampi(_tower_rank(tower), 1, 6)
-	for i in count:
-		_spawn_guardian(tower.team, i)
 
 func _spawn_guardian(for_team := -1, slot := 0) -> void:
 	if for_team < 0:
@@ -807,7 +779,7 @@ func _on_tower_died(tower: BattleCharacter) -> void:
 	_check_towers()
 
 func _check_towers() -> void:
-	if _finished:
+	if _finished or training_mode:
 		return
 	_update_frog_tiers()
 	if _tower_total[1] == 0 and _tower_total[2] == 0:
@@ -850,12 +822,12 @@ func _update_frog_tiers() -> void:
 				h.is_base_danger = true
 
 func _end_match(winner_team: int) -> void:
-	if _finished:
+	if _finished or training_mode:
 		return
 	_finished = true
 	var won := winner_team == _player_team
 	var seconds := int(_elapsed)
-	var is_hardcore := bool(_mode.get("hardcore", true))
+	var is_hardcore := hardcore
 	var score := _result_score(player.kill_num - player.dead_num, seconds, is_hardcore)
 	var reward: Dictionary = {}
 	var save := get_node_or_null("/root/SaveGame")
@@ -878,7 +850,6 @@ func _end_match(winner_team: int) -> void:
 		"player": player,
 		"heroes": _heroes,
 		"player_team": _player_team,
-		"all_heroes": bool(_mode.get("all_heroes", false)),
 	})
 
 func _result_score(kill_dead: int, total_seconds: int, is_hardcore: bool) -> float:
@@ -918,6 +889,9 @@ func _on_died(who: BattleCharacter) -> void:
 	_scores[winner] = _scores.get(winner, 0) + 1
 	_update_hud(0, 0)
 	_report_kill(who)
+
+	if training_mode:
+		return
 
 	var target := int(_mode.get("kill_target", 0))
 	if target > 0 and int(_scores.get(winner, 0)) >= target:

@@ -17,12 +17,16 @@ const GEAR_BG_SLOTS := [
 	{"id": "gear_c", "x": 70.0, "y": 228.0},
 ]
 
-const HC_COG_PATH := "res://assets/ui/cogwheel.png"
-const HC_GOLD := Color("#ffd76a")
-const HC_TOGGLES := [
-	{"key": "no_cd", "label": "NO CD"},
-	{"key": "zero_respawn", "label": "ZERO RESPAWN"},
-	{"key": "speed", "label": "SPEED"},
+const TRAIN_COG_PATH := "res://assets/ui/cogwheel.png"
+const TRAIN_GOLD := Color("#ffd76a")
+const TRAIN_CONTROLS := [
+	{"key": "no_cd", "label": "NO CD", "toggle": true, "col": 0, "row": 0, "span": 1},
+	{"key": "speed", "label": "SPEED", "toggle": true, "col": 1, "row": 0, "span": 1},
+	{"key": "full_ckr", "label": "FULL CKR", "toggle": false, "col": 0, "row": 1, "span": 1},
+	{"key": "max_lv", "label": "MAX LV", "toggle": false, "col": 1, "row": 1, "span": 1},
+	{"key": "add_coin", "label": "+3000 COIN", "toggle": false, "col": 0, "row": 2, "span": 1},
+	{"key": "heal_reset", "label": "HEAL / RESET", "toggle": false, "col": 1, "row": 2, "span": 1},
+	{"key": "dummy_attack", "label": "DUMMY", "toggle": true, "col": 0, "row": 3, "span": 2},
 ]
 
 var scale_s := 1.0
@@ -65,9 +69,10 @@ var _action_form := ""
 var _ougi_lock := {}
 var _ougi_gauge := {}
 
-var _hyper_btn: TextureButton
-var _hyper_panel: Panel
-var _hyper_rows := {}
+var _training_btn: TextureButton
+var _training_panel: Panel
+var _training_rows := {}
+var _training_panel_open := false
 
 var _report_queue: Array = []
 var _report_active := false
@@ -93,9 +98,9 @@ func _rebuild() -> void:
 	_movable.clear()
 	_ougi_lock.clear()
 	_ougi_gauge.clear()
-	_hyper_btn = null
-	_hyper_panel = null
-	_hyper_rows.clear()
+	_training_btn = null
+	_training_panel = null
+	_training_rows.clear()
 	_mini_layer = null
 	for entry in _mini_units:
 		entry["sprite"] = null
@@ -168,7 +173,7 @@ func _build() -> void:
 	_build_gear_ui()
 	_build_buttons()
 	_build_minimap()
-	_build_hypercore_tools()
+	_build_training_tools()
 	_build_pause()
 	_schedule_opening()
 
@@ -507,128 +512,168 @@ func _build_minimap() -> void:
 	for entry in _mini_units:
 		_spawn_mini_icon(entry)
 
-func _is_hypercore_match() -> bool:
+func _is_training_match() -> bool:
 	var cfg := get_node_or_null("/root/GameConfig")
 	if cfg != null:
-		return str(cfg.mode) == "hardcore"
+		return str(cfg.mode) == "training"
 	var battle := get_node_or_null("/root/Battle")
-	return battle != null and bool(battle.hypercore_mode)
+	return battle != null and bool(battle.get("training_mode"))
 
-func _build_hypercore_tools() -> void:
-	if not _is_hypercore_match():
+func _build_training_tools() -> void:
+	if not _is_training_match():
 		return
 
 	var cog_tex: Texture2D = null
-	if ResourceLoader.exists(HC_COG_PATH):
-		cog_tex = load(HC_COG_PATH)
-	var cog_size := Vector2(44, 44)
-	_hyper_btn = TextureButton.new()
-	_hyper_btn.name = "HyperCoreTools"
-	_hyper_btn.texture_normal = cog_tex
-	_hyper_btn.ignore_texture_size = true
-	_hyper_btn.stretch_mode = TextureButton.STRETCH_SCALE
-	_hyper_btn.size = cog_size * scale_s
-	_hyper_btn.position = _tl(design_w - 121.0 - cog_size.x - 6.0, 266.0,
+	if ResourceLoader.exists(TRAIN_COG_PATH):
+		cog_tex = load(TRAIN_COG_PATH)
+	var cog_size := Vector2(36, 36)
+	_training_btn = TextureButton.new()
+	_training_btn.name = "TrainingTools"
+	_training_btn.texture_normal = cog_tex
+	_training_btn.ignore_texture_size = true
+	_training_btn.stretch_mode = TextureButton.STRETCH_SCALE
+	_training_btn.size = cog_size * scale_s
+	_training_btn.position = _tl(design_w - 121.0 - cog_size.x - 6.0, 272.0,
 		cog_size.x, cog_size.y)
-	_hyper_btn.z_index = 102
-	_hyper_btn.pressed.connect(_toggle_hyper_panel)
-	_root.add_child(_hyper_btn)
+	_training_btn.z_index = 102
+	_training_btn.pressed.connect(_toggle_training_panel)
+	_root.add_child(_training_btn)
 
-	var pw := 178.0
-	var ph := 120.0
-	_hyper_panel = Panel.new()
-	_hyper_panel.name = "HyperCorePanel"
+	var pw := 196.0
+	var ph := 128.0
+	_training_panel = Panel.new()
+	_training_panel.name = "TrainingPanel"
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.05, 0.05, 0.07, 0.86)
-	sb.border_color = HC_GOLD
+	sb.bg_color = Color(0.05, 0.06, 0.09, 0.90)
+	sb.border_color = TRAIN_GOLD
 	sb.set_border_width_all(maxi(1, int(2 * scale_s)))
 	sb.set_corner_radius_all(maxi(2, int(3 * scale_s)))
-	_hyper_panel.add_theme_stylebox_override("panel", sb)
-	_hyper_panel.size = Vector2(pw, ph) * scale_s
-	_hyper_panel.position = _tl(design_w - pw - 6.0, 130.0, pw, ph)
-	_hyper_panel.z_index = 103
-	_hyper_panel.visible = false
-	_root.add_child(_hyper_panel)
+	_training_panel.add_theme_stylebox_override("panel", sb)
+	_training_panel.size = Vector2(pw, ph) * scale_s
+	_training_panel.position = _tl(design_w - pw - 6.0, 122.0, pw, ph)
+	_training_panel.z_index = 103
+	_training_panel.visible = _training_panel_open
+	_root.add_child(_training_panel)
 
 	var title := Label.new()
-	title.text = "HYPERCORE"
-	title.add_theme_font_size_override("font_size", maxi(9, int(12 * scale_s)))
-	title.add_theme_color_override("font_color", HC_GOLD)
+	title.text = "TRAINING"
+	title.add_theme_font_size_override("font_size", maxi(9, int(11 * scale_s)))
+	title.add_theme_color_override("font_color", TRAIN_GOLD)
 	title.add_theme_color_override("font_outline_color", Color.BLACK)
 	title.add_theme_constant_override("outline_size", maxi(1, int(2 * scale_s)))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.position = Vector2(0.0, 3.0 * scale_s)
-	title.size = Vector2(pw, 16.0) * scale_s
+	title.size = Vector2(pw, 15.0) * scale_s
 	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_hyper_panel.add_child(title)
+	_training_panel.add_child(title)
 
-	var row_y := 24.0
-	for spec in HC_TOGGLES:
+	var pad := 6.0
+	var gap := 6.0
+	var row_h := 22.0
+	var row_gap := 4.0
+	var top_y := 22.0
+	var half_w := (pw - pad * 2.0 - gap) * 0.5
+	var full_w := pw - pad * 2.0
+
+	for spec in TRAIN_CONTROLS:
 		var key := str(spec["key"])
 		var label := str(spec["label"])
+		var col := int(spec["col"])
+		var row := int(spec["row"])
+		var span := int(spec["span"])
+		var bw := full_w if span >= 2 else half_w
+		var bx := pad + float(col) * (half_w + gap)
+		var by := top_y + float(row) * (row_h + row_gap)
+
 		var btn := Button.new()
+		btn.name = "Train_" + key
+		btn.text = label
 		btn.focus_mode = Control.FOCUS_NONE
-		btn.size = Vector2(pw - 14.0, 24.0) * scale_s
-		btn.position = Vector2(7.0, row_y) * scale_s
-		btn.add_theme_font_size_override("font_size", maxi(8, int(10 * scale_s)))
+		btn.size = Vector2(bw, row_h) * scale_s
+		btn.position = Vector2(bx, by) * scale_s
+		btn.add_theme_font_size_override("font_size", maxi(8, int(9 * scale_s)))
+		btn.add_theme_color_override("font_color", Color.WHITE)
 		btn.add_theme_color_override("font_outline_color", Color.BLACK)
-		btn.add_theme_constant_override("outline_size", maxi(1, int(2 * scale_s)))
+		btn.add_theme_constant_override("outline_size", maxi(1, int(1.5 * scale_s)))
 		for state in ["normal", "hover", "pressed", "focus"]:
 			var st := StyleBoxFlat.new()
-			st.bg_color = Color(0.12, 0.12, 0.14, 0.95)
-			st.border_color = HC_GOLD
-			st.set_border_width_all(maxi(1, int(2 * scale_s)))
+			var base_bg := Color(0.12, 0.14, 0.18, 0.95)
+			st.bg_color = base_bg.lightened(0.1) if state != "normal" else base_bg
+			st.border_color = TRAIN_GOLD
+			st.set_border_width_all(maxi(1, int(1.5 * scale_s)))
 			st.set_corner_radius_all(maxi(1, int(2 * scale_s)))
 			btn.add_theme_stylebox_override(state, st)
-		btn.pressed.connect(_on_hyper_toggle.bind(key))
-		_hyper_panel.add_child(btn)
-		_hyper_rows[key] = {"button": btn, "label": label}
-		row_y += 30.0
+		btn.pressed.connect(_on_training_action.bind(key))
+		_training_panel.add_child(btn)
+		_training_rows[key] = {"button": btn, "label": label, "toggle": bool(spec["toggle"])}
 
-	_refresh_hyper_toggles()
+	_refresh_training_controls()
 
-func _toggle_hyper_panel() -> void:
-	if _hyper_panel == null or not is_instance_valid(_hyper_panel):
+func _toggle_training_panel() -> void:
+	if _training_panel == null or not is_instance_valid(_training_panel):
 		return
-	_hyper_panel.visible = not _hyper_panel.visible
-	if _hyper_panel.visible:
-		_refresh_hyper_toggles()
+	_training_panel_open = not _training_panel.visible
+	_training_panel.visible = _training_panel_open
+	if _training_panel.visible:
+		_refresh_training_controls()
 
-func _on_hyper_toggle(key: String) -> void:
+func _on_training_action(key: String) -> void:
 	var battle := get_node_or_null("/root/Battle")
 	if battle == null:
 		return
+	var audio := get_node_or_null("/root/AudioManager")
+	if audio != null:
+		audio.play_sfx("res://assets/audio/Menu/chang_btn.ogg")
 	match key:
 		"no_cd":
-			battle.set_hypercore_no_cd(not bool(battle.hypercore_no_cd))
-		"zero_respawn":
-			battle.set_hypercore_zero_respawn(not bool(battle.hypercore_zero_respawn))
+			battle.set_training_no_cd(not bool(battle.training_no_cd))
 		"speed":
-			battle.set_hypercore_speed(not bool(battle.hypercore_speed))
-	_refresh_hyper_toggles()
+			battle.set_training_speed(not bool(battle.training_speed))
+		"full_ckr":
+			battle.training_full_ckr()
+		"max_lv":
+			battle.training_max_level()
+		"add_coin":
+			battle.training_add_coin(3000)
+		"dummy_attack":
+			battle.set_training_dummy_attack(not bool(battle.training_dummy_attack))
+		"heal_reset":
+			battle.training_heal_reset()
+	_refresh_training_controls()
 
-func _refresh_hyper_toggles() -> void:
+func _refresh_training_controls() -> void:
 	var battle := get_node_or_null("/root/Battle")
 	if battle == null:
 		return
-	for key in _hyper_rows:
-		var row: Dictionary = _hyper_rows[key]
+	for key in _training_rows:
+		var row: Dictionary = _training_rows[key]
 		var btn: Button = row.get("button")
 		if btn == null or not is_instance_valid(btn):
 			continue
+		if not bool(row.get("toggle", false)):
+			continue
 		var on := false
+		var text := ""
 		match key:
 			"no_cd":
-				on = bool(battle.hypercore_no_cd)
-			"zero_respawn":
-				on = bool(battle.hypercore_zero_respawn)
+				on = bool(battle.training_no_cd)
+				text = "NO CD: %s" % ("ON" if on else "OFF")
 			"speed":
-				on = bool(battle.hypercore_speed)
-		btn.text = "%s: %s" % [str(row.get("label", key)), "ON" if on else "OFF"]
-		btn.add_theme_color_override("font_color", Color("#8dff8d") if on else Color.WHITE)
-		var sb: StyleBoxFlat = btn.get_theme_stylebox("normal")
-		if sb != null:
-			sb.bg_color = Color(0.10, 0.24, 0.10, 0.95) if on else Color(0.12, 0.12, 0.14, 0.95)
+				on = bool(battle.training_speed)
+				text = "SPEED: %s" % ("ON" if on else "OFF")
+			"dummy_attack":
+				on = bool(battle.training_dummy_attack)
+				text = "DUMMY: %s" % ("ATTACK" if on else "IDLE")
+		btn.text = text
+		var active_color := Color("#ff8d8d") if key == "dummy_attack" else Color("#8dff8d")
+		btn.add_theme_color_override("font_color", active_color if on else Color.WHITE)
+		var bg_on := Color(0.32, 0.10, 0.10, 0.95) if key == "dummy_attack" else Color(0.10, 0.24, 0.10, 0.95)
+		var bg_off := Color(0.12, 0.14, 0.18, 0.95)
+		for state in ["normal", "hover", "pressed", "focus"]:
+			var sb := btn.get_theme_stylebox(state) as StyleBoxFlat
+			if sb != null:
+				var c := bg_on if on else bg_off
+				sb.bg_color = c.lightened(0.1) if state != "normal" else c
 
 func track_minimap(unit: BattleCharacter, kind: String) -> void:
 	if unit == null or not is_instance_valid(unit):

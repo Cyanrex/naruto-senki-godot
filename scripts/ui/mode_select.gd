@@ -14,48 +14,20 @@ const CANCEL_SOUND := "Audio/Menu/cancel.ogg"
 
 const GOLD := Color("#ffd76a")
 
-const CLONE_TEX := "res://assets/ui/clone.png"
-const ALL_VS_ALL_TEX := "res://assets/ui/all vs all.png"
-const HARDCORE_TEX := "res://assets/ui/hardcore.png"
-const CARD_CANVAS_REGION := Rect2(220.0, 342.0, 620.0, 1209.0)
-
-const CANVAS_MODES := ["clone", "all_vs_all", "hardcore"]
-
-const CARD_LABELS := {
-	"clone": "Clone",
-	"all_vs_all": "36 vs 36",
-	"hardcore": "HyperCore",
-}
-
 const BOX_UI_TEX := "res://assets/ui/box_ui.png"
 const BOX_UI_REGION := Rect2(215.0, 581.0, 953.0, 664.0)
 
-const BOX_MODES := ["1v1", "3v3", "4v4", "deathmatch"]
-
 const BOX_LABELS := {
 	"deathmatch": ["Deathmatch", 16],
+	"training": ["Training", 19],
 }
-
-const CARD_TEXTURE := {
-	"1v1": BOX_UI_TEX,
-	"3v3": BOX_UI_TEX,
-	"4v4": BOX_UI_TEX,
-	"hardcore": HARDCORE_TEX,
-	"clone": CLONE_TEX,
-	"deathmatch": BOX_UI_TEX,
-	"all_vs_all": ALL_VS_ALL_TEX,
-}
-
-const LOCKED_MODES := {}
 
 const CARDS := [
-	{"mode": "1v1", "center": Vector2(87.0, 237.0), "size": Vector2(100, 55)},
-	{"mode": "3v3", "center": Vector2(87.0, 160.0), "size": Vector2(100, 55)},
-	{"mode": "4v4", "center": Vector2(87.0, 83.0), "size": Vector2(100, 55)},
-	{"mode": "hardcore", "center": Vector2(197.0, 160.0), "size": Vector2(80, 180)},
-	{"mode": "all_vs_all", "center": Vector2(285.0, 160.0), "size": Vector2(80, 180)},
-	{"mode": "clone", "center": Vector2(373.0, 160.0), "size": Vector2(80, 180)},
-	{"mode": "deathmatch", "center": Vector2(483.0, 160.0), "size": Vector2(100, 55)},
+	{"mode": "1v1", "center": Vector2(140.0, 224.0), "size": Vector2(126, 56)},
+	{"mode": "3v3", "center": Vector2(140.0, 156.0), "size": Vector2(126, 56)},
+	{"mode": "4v4", "center": Vector2(140.0, 88.0), "size": Vector2(126, 56)},
+	{"mode": "deathmatch", "center": Vector2(342.0, 192.0), "size": Vector2(150, 66)},
+	{"mode": "training", "center": Vector2(342.0, 114.0), "size": Vector2(150, 66)},
 ]
 
 var _scale := 1.0
@@ -65,6 +37,8 @@ var _selected := ""
 var _cards := {}
 var _font: Font
 var _title_font: Font
+var _diff_overlay: Control = null
+var _pending_mode := ""
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -85,6 +59,8 @@ func _px(cx: float, cy: float) -> Vector2:
 	return Vector2(cx * _scale, (DESIGN_H - cy) * _scale)
 
 func _build() -> void:
+	var reopen_mode := _pending_mode if (_diff_overlay != null and is_instance_valid(_diff_overlay)) else ""
+	_diff_overlay = null
 	for c in _root.get_children():
 		c.queue_free()
 	_cards.clear()
@@ -99,6 +75,8 @@ func _build() -> void:
 	_add_bottom_bar()
 	_add_nav(design_w)
 	_refresh()
+	if reopen_mode != "":
+		_show_difficulty_popup(reopen_mode)
 
 func _add_bg() -> void:
 	_root.add_child(_full_rect(Color("#2a0d12")))
@@ -180,7 +158,7 @@ func _add_card_grid(design_w: float) -> void:
 		cont.add_child(frame)
 
 		var btn := TextureButton.new()
-		btn.texture_normal = _card_texture(mode)
+		btn.texture_normal = _card_texture()
 		btn.ignore_texture_size = true
 		btn.stretch_mode = TextureButton.STRETCH_SCALE
 		btn.size = card_size * _scale
@@ -188,50 +166,21 @@ func _add_card_grid(design_w: float) -> void:
 		btn.pressed.connect(_on_mode.bind(mode))
 		cont.add_child(btn)
 
-		if CARD_LABELS.has(mode):
-			cont.add_child(_card_label(CARD_LABELS[mode], card_size))
-		elif BOX_MODES.has(mode):
-			cont.add_child(_box_label(mode, card_size))
+		cont.add_child(_box_label(mode, card_size))
 
 		_cards[mode] = {"container": cont, "button": btn, "frame": frame}
 
-func _card_texture(mode: String) -> Texture2D:
-	var path := str(CARD_TEXTURE.get(mode, ""))
-	if path == "" or not ResourceLoader.exists(path):
+func _card_texture() -> Texture2D:
+	if not ResourceLoader.exists(BOX_UI_TEX):
 		return null
-	var src: Texture2D = load(path)
+	var src: Texture2D = load(BOX_UI_TEX)
 	if src == null:
 		return null
-	if CANVAS_MODES.has(mode) or BOX_MODES.has(mode):
-		var at := AtlasTexture.new()
-		at.atlas = src
-		at.region = BOX_UI_REGION if BOX_MODES.has(mode) else CARD_CANVAS_REGION
-		at.filter_clip = true
-		return at
-	return src
-
-func _card_label(text: String, card_size: Vector2) -> Label:
-	var l := Label.new()
-	l.text = text
-	if _font != null:
-		l.add_theme_font_override("font", _font)
-	var font_px := 17
-	if _font != null:
-		while font_px > 9 and _font.get_string_size(text,
-				HORIZONTAL_ALIGNMENT_LEFT, -1, int(font_px * _scale)).x \
-				> card_size.x * _scale * 0.96:
-			font_px -= 1
-	l.add_theme_font_size_override("font_size", maxi(9, int(font_px * _scale)))
-	l.add_theme_color_override("font_color", Color.WHITE)
-	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
-	l.add_theme_constant_override("outline_size", maxi(2, int(3 * _scale)))
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var h := 20.0
-	l.position = Vector2(0.0, (card_size.y - h) * _scale)
-	l.size = Vector2(card_size.x, h) * _scale
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return l
+	var at := AtlasTexture.new()
+	at.atlas = src
+	at.region = BOX_UI_REGION
+	at.filter_clip = true
+	return at
 
 func _box_label(mode: String, card_size: Vector2) -> Label:
 	var l := Label.new()
@@ -295,16 +244,13 @@ func _add_nav(design_w: float) -> void:
 	_root.add_child(ret)
 
 func _on_mode(mode: String) -> void:
-	if LOCKED_MODES.has(mode):
-		if _selected != mode:
-			_selected = mode
-			_play(SELECT_SOUND)
-			_refresh()
-		else:
-			_play(CONFIRM_SOUND)
-			CCTips.popup(self, "ComingSoon")
+	if _diff_overlay != null and is_instance_valid(_diff_overlay):
 		return
 	if _selected == mode:
+		if GameModes.has_difficulty(mode):
+			_play(SELECT_SOUND)
+			_show_difficulty_popup(mode)
+			return
 		GameConfig.start_mode(mode)
 		_play(CONFIRM_SOUND)
 		if bool(GameModes.get_mode(mode).get("no_pick", false)):
@@ -317,6 +263,152 @@ func _on_mode(mode: String) -> void:
 	GameConfig.mode = mode
 	_play(SELECT_SOUND)
 	_refresh()
+
+func _show_difficulty_popup(mode: String) -> void:
+	_close_difficulty_popup()
+	_pending_mode = mode
+	var vp := get_viewport().get_visible_rect().size
+
+	_diff_overlay = Control.new()
+	_diff_overlay.name = "DifficultyOverlay"
+	_diff_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_diff_overlay.z_index = 20
+	_root.add_child(_diff_overlay)
+
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.65)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	_diff_overlay.add_child(dim)
+
+	var pw := 268.0
+	var ph := 178.0
+	var panel := Panel.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.05, 0.07, 0.11, 0.96)
+	sb.border_color = GOLD
+	sb.set_border_width_all(maxi(2, int(2 * _scale)))
+	sb.set_corner_radius_all(maxi(2, int(4 * _scale)))
+	panel.add_theme_stylebox_override("panel", sb)
+	panel.size = Vector2(pw, ph) * _scale
+	panel.position = (vp - panel.size) * 0.5
+	_diff_overlay.add_child(panel)
+
+	var title := Label.new()
+	title.text = "%s — SELECT DIFFICULTY" % GameModes.title(mode)
+	if _title_font != null:
+		title.add_theme_font_override("font", _title_font)
+	title.add_theme_font_size_override("font_size", maxi(9, int(12 * _scale)))
+	title.add_theme_color_override("font_color", GOLD)
+	title.add_theme_color_override("font_outline_color", Color.BLACK)
+	title.add_theme_constant_override("outline_size", maxi(1, int(2 * _scale)))
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	title.position = Vector2(8.0, 8.0) * _scale
+	title.size = Vector2(pw - 16.0, 20.0) * _scale
+	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(title)
+
+	_add_diff_button(
+		panel, "NORMAL", "Standard frogs (15s) & classic pace",
+		Vector2(14.0, 36.0), Vector2(pw - 28.0, 42.0),
+		Color(0.11, 0.22, 0.36, 0.95), Color("#6eb5ff"),
+		_on_difficulty_picked.bind("normal"))
+
+	_add_diff_button(
+		panel, "HARDCORE", "Fast frogs (7.5s), BGM rotation & team AI",
+		Vector2(14.0, 86.0), Vector2(pw - 28.0, 42.0),
+		Color(0.36, 0.09, 0.10, 0.95), Color("#ff7070"),
+		_on_difficulty_picked.bind("hardcore"))
+
+	var cancel := Button.new()
+	cancel.text = "CANCEL"
+	cancel.focus_mode = Control.FOCUS_NONE
+	cancel.position = Vector2((pw - 96.0) * 0.5, 138.0) * _scale
+	cancel.size = Vector2(96.0, 28.0) * _scale
+	cancel.add_theme_font_size_override("font_size", maxi(9, int(11 * _scale)))
+	cancel.add_theme_color_override("font_color", Color.WHITE)
+	cancel.add_theme_color_override("font_outline_color", Color.BLACK)
+	cancel.add_theme_constant_override("outline_size", maxi(1, int(2 * _scale)))
+	for state in ["normal", "hover", "pressed", "focus"]:
+		var st := StyleBoxFlat.new()
+		st.bg_color = Color(0.16, 0.16, 0.20, 0.95) if state == "normal" else Color(0.24, 0.24, 0.30, 0.95)
+		st.border_color = Color(0.7, 0.7, 0.75, 0.85)
+		st.set_border_width_all(maxi(1, int(1.5 * _scale)))
+		st.set_corner_radius_all(maxi(2, int(3 * _scale)))
+		cancel.add_theme_stylebox_override(state, st)
+	cancel.pressed.connect(_on_difficulty_cancel)
+	panel.add_child(cancel)
+
+func _add_diff_button(parent: Control, heading: String, subtitle: String,
+		pos: Vector2, sz: Vector2, bg: Color, border: Color, cb: Callable) -> void:
+	var btn := Button.new()
+	btn.focus_mode = Control.FOCUS_NONE
+	btn.position = pos * _scale
+	btn.size = sz * _scale
+	for state in ["normal", "hover", "pressed", "focus"]:
+		var st := StyleBoxFlat.new()
+		st.bg_color = bg.lightened(0.12) if state != "normal" else bg
+		st.border_color = GOLD if state != "normal" else border
+		st.set_border_width_all(maxi(1, int(2 * _scale)))
+		st.set_corner_radius_all(maxi(2, int(3 * _scale)))
+		btn.add_theme_stylebox_override(state, st)
+	btn.pressed.connect(cb)
+	parent.add_child(btn)
+
+	var h := Label.new()
+	h.text = heading
+	if _font != null:
+		h.add_theme_font_override("font", _font)
+	h.add_theme_font_size_override("font_size", maxi(10, int(15 * _scale)))
+	h.add_theme_color_override("font_color", Color.WHITE)
+	h.add_theme_color_override("font_outline_color", Color.BLACK)
+	h.add_theme_constant_override("outline_size", maxi(1, int(2 * _scale)))
+	h.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	h.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	h.position = Vector2(0.0, 3.0) * _scale
+	h.size = Vector2(sz.x, 19.0) * _scale
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	btn.add_child(h)
+
+	var sub := Label.new()
+	sub.text = subtitle
+	sub.add_theme_font_size_override("font_size", maxi(7, int(9 * _scale)))
+	sub.add_theme_color_override("font_color", Color("#f0e6cc"))
+	sub.add_theme_color_override("font_outline_color", Color.BLACK)
+	sub.add_theme_constant_override("outline_size", maxi(1, int(1.5 * _scale)))
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sub.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	sub.position = Vector2(4.0, 23.0) * _scale
+	sub.size = Vector2(sz.x - 8.0, 15.0) * _scale
+	sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	btn.add_child(sub)
+
+func _on_difficulty_picked(diff: String) -> void:
+	var mode := _pending_mode
+	_close_difficulty_popup()
+	if mode == "":
+		return
+	GameConfig.start_mode(mode)
+	GameConfig.set_difficulty(diff)
+	_play(CONFIRM_SOUND)
+	ScreenFx.transition_to_scene("res://scenes/select.tscn", 1.25)
+
+func _on_difficulty_cancel() -> void:
+	_play(CANCEL_SOUND)
+	_close_difficulty_popup()
+
+func _close_difficulty_popup() -> void:
+	_pending_mode = ""
+	if _diff_overlay != null and is_instance_valid(_diff_overlay):
+		_diff_overlay.queue_free()
+	_diff_overlay = null
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
+		if _diff_overlay != null and is_instance_valid(_diff_overlay):
+			_on_difficulty_cancel()
+			get_viewport().set_input_as_handled()
 
 func _refresh() -> void:
 	for mode in _cards:
@@ -339,12 +431,15 @@ func _refresh_caption() -> void:
 	if _selected == "":
 		_caption.text = "SELECT A GAME MODE"
 		return
-	if LOCKED_MODES.has(_selected):
-		_caption.text = str(LOCKED_MODES[_selected].get("title", _selected))
-		return
-	_caption.text = str(GameModes.get_mode(_selected).get("title", _selected))
+	var info := GameModes.get_mode(_selected)
+	var title := str(info.get("title", _selected))
+	var desc := str(info.get("desc", ""))
+	_caption.text = "%s — %s" % [title, desc] if desc != "" else title
 
 func _on_return() -> void:
+	if _diff_overlay != null and is_instance_valid(_diff_overlay):
+		_on_difficulty_cancel()
+		return
 	_play(CANCEL_SOUND)
 	ScreenFx.transition_to_scene("res://scenes/start_menu.tscn", 1.0)
 

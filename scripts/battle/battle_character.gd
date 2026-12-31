@@ -329,9 +329,9 @@ func _parse_stats() -> void:
 		var sk: Variant = actions.get("skill%02d" % i)
 		if sk is Dictionary:
 			s_atk_cp[i] = _to_int((sk as Dictionary).get("data", {}).get("combatPoint"), 0)
-	_cd_max[1] = maxf(1.0, float(_to_int(actions.get("skill01", {}).get("data", {}).get("cd"), 10)) - _battle_mode_float("skill_cd_cut", 0.0))
-	_cd_max[2] = maxf(1.0, float(_to_int(actions.get("skill02", {}).get("data", {}).get("cd"), 10)) - _battle_mode_float("skill_cd_cut", 0.0))
-	_cd_max[3] = maxf(1.0, float(_to_int(actions.get("skill03", {}).get("data", {}).get("cd"), 10)) - _battle_mode_float("skill_cd_cut", 0.0))
+	_cd_max[1] = maxf(1.0, float(_to_int(actions.get("skill01", {}).get("data", {}).get("cd"), 10)))
+	_cd_max[2] = maxf(1.0, float(_to_int(actions.get("skill02", {}).get("data", {}).get("cd"), 10)))
+	_cd_max[3] = maxf(1.0, float(_to_int(actions.get("skill03", {}).get("data", {}).get("cd"), 10)))
 	_cd[1] = 0.0
 	_cd[2] = 0.0
 	_cd[3] = 0.0
@@ -339,10 +339,6 @@ func _parse_stats() -> void:
 	_can[2] = true
 	_can[3] = true
 
-	if role == "Hero" or role == "Clone":
-		var hp_mult: float = _battle_mode_float("char_hp_mult", 1.0)
-		if hp_mult != 1.0:
-			max_hp = maxi(1, int(round(float(max_hp) * hp_mult)))
 	_base_max_hp = max_hp
 	_base_attack = int(n_attack.value)
 	_base_attack2 = int(skills[2].value)
@@ -694,17 +690,13 @@ func _is_move_free() -> bool:
 
 func cooldown_bypass() -> bool:
 	var b := get_node_or_null("/root/Battle")
-	return b != null and bool(b.hypercore_no_cd)
+	return b != null and bool(b.get("training_no_cd"))
 
-func hypercore_speed_on() -> bool:
+func training_speed_on() -> bool:
 	var b := get_node_or_null("/root/Battle")
-	return b != null and bool(b.hypercore_speed)
+	return b != null and bool(b.get("training_speed"))
 
-func hypercore_zero_respawn_on() -> bool:
-	var b := get_node_or_null("/root/Battle")
-	return b != null and bool(b.hypercore_zero_respawn)
-
-func apply_hypercore_speed(on: bool) -> void:
+func apply_training_speed(on: bool) -> void:
 	if role != "Hero":
 		return
 	if on:
@@ -768,7 +760,7 @@ func _tick_timers(delta: float) -> void:
 			elif walk_speed == 112.0 \
 					and not (unit_name in ["Itachi", "ImmortalSasuke"] and is_armored):
 				walk_speed = 224.0
-	if role == "Hero" and hypercore_speed_on():
+	if role == "Hero" and training_speed_on():
 		walk_speed = 320.0
 	if _mc_left > 0.0:
 		_mc_left -= delta
@@ -1187,7 +1179,7 @@ func _combat_point_contribution(obs_cp: Dictionary) -> int:
 		base += int(obs_cp[1])
 	if _can[2]:
 		base += int(obs_cp[2])
-	if _can[2]:
+	if _can[3]:
 		base += int(obs_cp[3])
 	return base + hp \
 		+ int(ckr / 15000.0) * int(s_atk_cp[4]) \
@@ -1230,18 +1222,9 @@ func _check_retri() -> bool:
 func _is_hardcore_game() -> bool:
 	var b := get_node_or_null("/root/Battle")
 	if b == null:
-		return true
+		return false
 	var v: Variant = b.get("hardcore")
-	return true if v == null else bool(v)
-
-func _battle_mode_float(key: String, fallback: float) -> float:
-	var b := get_node_or_null("/root/Battle")
-	if b == null:
-		return fallback
-	var v: Variant = b.get(key)
-	if v == null or not (v is float or v is int):
-		return fallback
-	return float(v)
+	return false if v == null else bool(v)
 
 func _cheats() -> int:
 	var b := get_node_or_null("/root/Battle")
@@ -1670,10 +1653,6 @@ func _start_reborn() -> void:
 		_bamen_effect.visible = false
 	_reborn_t = 3.0 if _suicide_reborn else maxf(0.5, reborn_time)
 	_suicide_reborn = false
-	if hypercore_zero_respawn_on():
-		_reborn_t = 0.0
-		_revive()
-		return
 
 	var corpse_y := _corpse_center_y()
 	_reborn_skull = Sprite2D.new()

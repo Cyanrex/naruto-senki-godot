@@ -3,6 +3,7 @@ extends Node
 signal changed
 
 const SIDES := ["player", "enemy"]
+const DIFFICULTIES := ["normal", "hardcore"]
 
 const MAP_MIN := 1
 const MAP_MAX := 5
@@ -11,6 +12,7 @@ var player_roster: Array = [""]
 var enemy_roster: Array = [""]
 var map_id := 1
 var mode := "1v1"
+var difficulty: String = "normal"
 var roster_mode := ""
 var player_group := "Konoha"
 var view_name := ""
@@ -55,6 +57,8 @@ func resize_rosters(mode_id: String) -> void:
 
 func start_mode(mode_id: String) -> void:
 	mode = mode_id
+	if not GameModes.has_difficulty(mode_id):
+		difficulty = "normal"
 	player_roster.clear()
 	enemy_roster.clear()
 	view_name = ""
@@ -63,6 +67,16 @@ func start_mode(mode_id: String) -> void:
 	_resize(player_roster, int(m.get("players", 1)))
 	_resize(enemy_roster, int(m.get("enemies", 1)))
 	changed.emit()
+
+func set_difficulty(diff: String) -> void:
+	if diff == "hardcore" and GameModes.has_difficulty(mode):
+		difficulty = "hardcore"
+	else:
+		difficulty = "normal"
+	changed.emit()
+
+func is_hardcore() -> bool:
+	return difficulty == "hardcore" and GameModes.has_difficulty(mode)
 
 func _resize(team: Array, count: int) -> void:
 	while team.size() < count:
@@ -91,6 +105,7 @@ func reset() -> void:
 	enemy_roster = [""]
 	map_id = 1
 	mode = "1v1"
+	difficulty = "normal"
 	roster_mode = ""
 	player_group = "Konoha"
 	view_name = ""

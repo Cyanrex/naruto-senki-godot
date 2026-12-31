@@ -14,7 +14,6 @@ const LIST_HEADER_H := 18.0
 const LIST_ROW_H := 68.0 / 3.0
 const LIST_LINE_H := 2.0
 const LIST_MIN_ROWS := 3
-const TOP_SLOTS := 4
 const LIST_GEAR_X := 116.0
 const LIST_GEAR_STEP := 19.0
 const LIST_GEAR_SLOTS := 3
@@ -115,12 +114,6 @@ func _build_list() -> void:
 			konoha.append(hero)
 		else:
 			akatsuki.append(hero)
-	if bool(_data.get("all_heroes", false)):
-		var lead := _data.get("player") as BattleCharacter
-		var konoha_lead: BattleCharacter = lead if lead != null and lead.team == 1 else null
-		var akatsuki_lead: BattleCharacter = lead if lead != null and lead.team == 2 else null
-		konoha = _top_by_kd(konoha, konoha_lead)
-		akatsuki = _top_by_kd(akatsuki, akatsuki_lead)
 	var rows := maxi(LIST_MIN_ROWS, maxi(konoha.size(), akatsuki.size()))
 	var block_h := LIST_ROW_H * float(rows)
 	var list_h := 31.0 + 2.0 * block_h
@@ -147,28 +140,6 @@ func _build_list() -> void:
 	y -= block_h
 	y -= 1.0
 	_list_line("Result_orange.png", y)
-
-func _top_by_kd(team_heroes: Array, must_include) -> Array:
-	var sorted := team_heroes.duplicate()
-	sorted.sort_custom(_kd_before)
-	if must_include != null and not sorted.slice(0, TOP_SLOTS).has(must_include):
-		var picked := sorted.slice(0, TOP_SLOTS - 1)
-		picked.append(must_include)
-		picked.sort_custom(_kd_before)
-		return picked
-	return sorted.slice(0, TOP_SLOTS)
-
-func _kd_before(a, b) -> bool:
-	var ra := _kd(a)
-	var rb := _kd(b)
-	if not is_equal_approx(ra, rb):
-		return ra > rb
-	if a.kill_num != b.kill_num:
-		return a.kill_num > b.kill_num
-	return a.dead_num < b.dead_num
-
-func _kd(hero) -> float:
-	return float(hero.kill_num) / maxf(1.0, float(hero.dead_num))
 
 func _list_header(y_top: float) -> void:
 	var src := UiAtlas.texture(RESULT_ATLAS, "list_bg.png") as AtlasTexture

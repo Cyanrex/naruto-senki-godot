@@ -76,8 +76,7 @@ func _ready() -> void:
 		audio.play_bgm(SELECT_MUSIC)
 	GameConfig.resize_rosters(str(GameConfig.mode))
 	for side in GameConfig.SIDES:
-		_slots[side] = 0 if _is_clone() or _solo_pick() \
-			else maxi(0, GameConfig.first_empty_slot(side))
+		_slots[side] = maxi(0, GameConfig.first_empty_slot(side))
 	if not _side_needs_pick(_target):
 		var other := "enemy" if _target == "player" else "player"
 		if _side_needs_pick(other):
@@ -195,7 +194,10 @@ func _build() -> void:
 	_name_art = _art(SELECT, "%s_font.png" % _preview, 0.0, 0.0)
 	_place_portrait()
 
-	_header_title(GameModes.title(str(GameConfig.mode)))
+	var title_text := GameModes.title(str(GameConfig.mode))
+	if GameConfig.is_hardcore():
+		title_text += " [HARDCORE]"
+	_header_title(title_text)
 
 	_build_grid(w)
 	_build_page_tabs(w)
@@ -215,8 +217,7 @@ func _add_bg() -> void:
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(bg)
-	var gear := bool(GameModes.get_mode(str(GameConfig.mode)).get("gear", true))
-	var path := "res://assets/ui/blue_bg.png" if gear else "res://assets/ui/red_bg.png"
+	var path := "res://assets/ui/red_bg.png" if GameConfig.is_hardcore() else "res://assets/ui/blue_bg.png"
 	if ResourceLoader.exists(path):
 		var tex := TextureRect.new()
 		tex.texture = load(path)
@@ -326,10 +327,6 @@ func _build_cursors() -> void:
 	blink.tween_callback(func() -> void: _cursor.modulate.a = 1.0)
 
 func _build_target_toggles() -> void:
-	if _solo_pick():
-		_p1_btn = null
-		_com_btn = null
-		return
 	_p1_btn = _side_tag("player", PLAYER_STRIP_Y)
 	_com_btn = _side_tag("enemy", ENEMY_STRIP_Y)
 	_refresh_toggles()
@@ -381,15 +378,7 @@ func _add_strip(side: String, y: float) -> void:
 	for i in range(1, teammates + 1):
 		_build_slot(side, i, y + 9.0)
 
-func _is_clone() -> bool:
-	return bool(GameModes.get_mode(str(GameConfig.mode)).get("clone", false))
-
-func _solo_pick() -> bool:
-	return bool(GameModes.get_mode(str(GameConfig.mode)).get("solo_pick", false))
-
 func _teammate_count(side: String) -> int:
-	if _is_clone() or _solo_pick():
-		return 0
 	return maxi(0, GameConfig.roster(side).size() - 1)
 
 func _slot_box_frame(index: int) -> String:
@@ -647,19 +636,6 @@ func _confirm(hero: String) -> void:
 	_refresh_rosters()
 
 func _advance(side: String) -> void:
-	if _solo_pick():
-		_target = "player"
-		_slots["player"] = 0
-		return
-	if _is_clone():
-		var other_side := "enemy" if side == "player" else "player"
-		if _side_needs_pick(other_side):
-			_target = other_side
-			_slots[other_side] = 0
-		else:
-			_target = side
-			_slots[side] = 0
-		return
 	var next := _empty_slot_from(side, int(_slots[side]) + 1)
 	if next != -1:
 		_slots[side] = next
@@ -683,11 +659,6 @@ func _empty_slot_from(side: String, start: int) -> int:
 	return -1
 
 func _side_needs_pick(side: String) -> bool:
-	var team: Array = GameConfig.roster(side)
-	if _solo_pick():
-		return side == "player" and (team.is_empty() or str(team[0]) == "")
-	if _is_clone():
-		return team.is_empty() or str(team[0]) == ""
 	return GameConfig.first_empty_slot(side) != -1
 
 func _on_slot(side: String, index: int) -> void:
@@ -704,8 +675,6 @@ func _on_slot(side: String, index: int) -> void:
 	_refresh_rosters()
 
 func _set_target(side: String) -> void:
-	if _solo_pick() and side != "player":
-		return
 	_target = side
 	_refresh_toggles()
 	_sync_cursor()
